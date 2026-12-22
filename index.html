@@ -160,6 +160,15 @@ html[data-l=portrait] #otitle{font-size:8vw}html[data-l=portrait] #obig{font-siz
 <label>أذكار ما بعد الصلاة<input id="adhkarDur" type="number" min="1"></label>
 <label>تبديل البطاقات (ثوانٍ)<input id="rot" type="number" min="5"></label>
 </div>
+<h3>تنبيهات الأذان والإقامة</h3>
+<div class="g">
+<label>صوت الأذان<select id="alSound"><option value="partial">أذان جزئي (التكبيرات الأولى)</option><option value="full">أذان كامل</option><option value="off">بدون صوت</option></select></label>
+<label>التنبيه قبل الإقامة (دقائق)<input id="alIq" type="number" min="0" max="30"></label>
+<label>نافذة تنبيه فوق كل النوافذ<select id="alWin"><option value="1">نعم</option><option value="0">لا</option></select></label>
+<label>مستوى صوت التنبيه<input id="alVol" type="range" min="0" max="100" step="5"></label>
+</div>
+<div class="row"><button type="button" class="btn" id="alPick">اختيار ملف الأذان</button><button type="button" class="btn" id="alTest">تجربة تنبيه الأذان</button><button type="button" class="btn" id="alTest2">تجربة تنبيه الإقامة</button><a class="btn" id="alIcs" href="webcal://fhd-1998.github.io/masjid-screen/mawaqit.ics" style="display:none;align-items:center;text-decoration:none">إضافة التنبيهات إلى تقويم الآيفون</a></div>
+<div class="note" id="alFile"></div><div class="note" id="alNote">يُسمع التنبيه وتظهر نافذته ما دام البرنامج يعمل والجهاز ليس في وضع السكون. اترك خانة الإقامة 0 لإلغاء تنبيهها.</div>
 <h3>الاستماع للقرآن</h3>
 <div class="g">
 <label>تشغيل التلاوة<select id="q_on"><option value="1">نعم</option><option value="0">لا</option></select></label>
@@ -199,7 +208,7 @@ const NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'ا
 const ORDER=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 const FIVE=['fajr','dhuhr','asr','maghrib','isha'];
 const METHODS={kw:[18,17.5],uq:[18.5,'90'],mwl:[18,17],eg:[19.5,17.5]};
-const DEF={v:2,layout:'auto',name:'مسجد الحي',showName:true,theme:'yellow',lat:29.3759,lng:47.9774,tz:3,method:'kw',asr:1,
+const DEF={v:2,layout:'auto',alSound:'partial',alIq:5,alWin:true,alVol:90,name:'مسجد الحي',showName:true,theme:'yellow',lat:29.3759,lng:47.9774,tz:3,method:'kw',asr:1,
  adj:{fajr:0,sunrise:0,dhuhr:0,asr:1,maghrib:1,isha:0},
  iq:{fajr:20,dhuhr:15,asr:20,maghrib:10,isha:10},
  adhanShow:3,prayDur:10,jumuah:45,adhkarDur:7,rot:15};
@@ -341,9 +350,9 @@ function tick(){
 const NUMF=['lat','lng','tz','adhanShow','prayDur','jumuah','adhkarDur','rot'];
 $('adjG').innerHTML=ORDER.map(k=>`<label>${NAMES[k]}<input id="adj_${k}" type="number" step="1"></label>`).join('');
 $('iqG').innerHTML=FIVE.map(k=>`<label>${NAMES[k]}<input id="iq_${k}" type="number" min="0"></label>`).join('');
-function fill(){$('name').value=C.name;$('showName').value=C.showName?'1':'0';$('theme').value=C.theme;$('layout').value=C.layout;$('method').value=C.method;$('asr').value=C.asr;NUMF.forEach(k=>$(k).value=C[k]);
+function fill(){$('alSound').value=C.alSound;$('alIq').value=C.alIq;$('alWin').value=C.alWin?'1':'0';$('alVol').value=C.alVol;$('name').value=C.name;$('showName').value=C.showName?'1':'0';$('theme').value=C.theme;$('layout').value=C.layout;$('method').value=C.method;$('asr').value=C.asr;NUMF.forEach(k=>$(k).value=C[k]);
  ORDER.forEach(k=>$('adj_'+k).value=C.adj[k]);FIVE.forEach(k=>$('iq_'+k).value=C.iq[k])}
-function read(){C.name=$('name').value||DEF.name;C.showName=$('showName').value==='1';C.theme=$('theme').value;C.layout=$('layout').value;C.v=2;C.method=$('method').value;C.asr=+$('asr').value;NUMF.forEach(k=>C[k]=+$(k).value||DEF[k]);
+function read(){C.alSound=$('alSound').value;C.alIq=Math.max(0,+$('alIq').value||0);C.alWin=$('alWin').value==='1';C.alVol=+$('alVol').value;C.name=$('name').value||DEF.name;C.showName=$('showName').value==='1';C.theme=$('theme').value;C.layout=$('layout').value;C.v=2;C.method=$('method').value;C.asr=+$('asr').value;NUMF.forEach(k=>C[k]=+$(k).value||DEF[k]);
  ORDER.forEach(k=>C.adj[k]=+$('adj_'+k).value||0);FIVE.forEach(k=>C.iq[k]=+$('iq_'+k).value||0);
  try{localStorage.setItem('masjidCfg',JSON.stringify(C))}catch(e){}lastKey=''}
 const openS=()=>{fill();qFill();$('set').classList.add('show')},closeS=()=>$('set').classList.remove('show');
@@ -421,6 +430,28 @@ function qTick(force){
   localStorage.setItem('masjidQuranNow',JSON.stringify({at:Date.now(),txt:playing?'يُتلى '+sname(cur.s)+' بصوت '+RN[cur.r]:!Q.on?'التلاوة مطفأة':!ok?'متوقفة مؤقتاً لوقت الصلاة':cur&&cur.dead?'تعذّر التشغيل، تأكد من الإنترنت أو نزّل السورة':'جارٍ التحميل…'}))}catch(e){}}}
 addEventListener('storage',e=>{if(e.key==='masjidQuran'){qLoad();if(isPlayer)qTick(true);else qFill()}else if(e.key==='masjidQuranNow'&&!isPlayer)qUI()});
 setInterval(qTick,1000);qRefresh().then(()=>qTick(true));
+/* ===== تنبيهات الأذان والإقامة ===== */
+let ADHAN=null;const alInfo=r=>{ADHAN=r&&r.url||null;$('alFile').textContent=API?(ADHAN?'ملف الأذان: محفوظ في البرنامج.':'لم يُختر ملف أذان بعد، فتُستخدم نغمة قصيرة. اضغط «اختيار ملف الأذان» واختر تسجيلاً بصوت المؤذن الذي تحبه.'):''};
+if(API&&API.adhanInfo)API.adhanInfo().then(alInfo);
+addEventListener('storage',e=>{if(e.key==='masjidAdhan'&&API)API.adhanInfo().then(alInfo)});
+const al=new Audio();al.preload='auto';let alStop=null;const fired=new Set();
+function alSound(kind){if(kind==='adhan'&&C.alSound==='off')return;clearTimeout(alStop);al.pause();
+ al.src=kind==='adhan'&&ADHAN?ADHAN:'chime.mp3';al.volume=C.alVol/100;al.currentTime=0;al.play().catch(()=>{});
+ if(kind==='adhan'&&C.alSound==='partial')alStop=setTimeout(()=>{let v=al.volume;const f=setInterval(()=>{v-=.05;if(v<=0){clearInterval(f);al.pause()}else al.volume=v},120)},20000)}
+function alFire(kind,nm,iqMin){
+ const title=kind==='adhan'?'حان الآن موعد أذان '+nm:'إقامة '+nm+' بعد '+iqMin+' دقائق',body=kind==='adhan'?'اللهم ربّ هذه الدعوة التامة والصلاة القائمة':'أغلق هاتفك، واستعد للصلاة';
+ alSound(kind);if(C.alWin&&API&&API.alert)API.alert({title,body,kind});
+ else if(!API&&'Notification' in window&&Notification.permission==='granted'){try{new Notification(title,{body})}catch(e){}}}
+function alTick(){if(!isPlayer||shift!==0)return;const n=now(),t=n.getTime(),{ev}=schedule(n);
+ for(const e of ev){const nm=e.jm?'الجمعة':NAMES[e.k],day=n.toDateString();
+  const k1=day+e.k+'a';if(t>=e.a&&t<e.a+60e3&&!fired.has(k1)){fired.add(k1);alFire('adhan',nm)}
+  if(!e.jm&&C.alIq>0){const at=e.iq-C.alIq*6e4,k2=day+e.k+'i';if(at>e.a&&t>=at&&t<at+60e3&&!fired.has(k2)){fired.add(k2);alFire('iqama',nm,C.alIq)}}}}
+setInterval(alTick,1000);
+$('alPick').addEventListener('click',async()=>{if(!API)return;const r=await API.adhanPick();alInfo(r);try{localStorage.setItem('masjidAdhan',String(Date.now()))}catch(e){}});
+if(!API)$('alPick').style.display='none';
+$('alTest').addEventListener('click',()=>{read();alFire('adhan','المغرب')});
+$('alTest2').addEventListener('click',()=>{read();alFire('iqama','المغرب',C.alIq||5)});
+if(!API){$('alIcs').style.display='inline-flex';$('alNote').textContent='يُسمع التنبيه والصفحة مفتوحة فقط. ولتنبيهك والجوال مقفل، اضغط «إضافة التنبيهات إلى تقويم الآيفون» ثم «اشتراك»، وأوقف خيار «إزالة التنبيهات» ثم «إضافة». يُحدَّث التقويم وحده كل شهر، فيبقى دائماً.'}
 /* إبقاء الشاشة مضاءة إن سمح المتصفح */
 async function wake(){try{await navigator.wakeLock?.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&wake());wake();
