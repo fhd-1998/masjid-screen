@@ -129,6 +129,21 @@ html[data-l=portrait] #otitle{font-size:8vw}html[data-l=portrait] #obig{font-siz
 .btn.p{background:var(--gold);color:var(--bg)}
 .note{font-size:13px;color:var(--dim);margin-top:6px}
 </style>
+<style>
+#help{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;overflow:auto;padding:24px 16px;z-index:20}
+#help.show{display:block}
+#help .hb{max-width:720px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px 24px;font-size:16px;line-height:1.7}
+#help h2{margin:0 0 6px;color:var(--gold);text-align:center}
+#help h3{color:var(--gold);margin:16px 0 4px;font-size:17px}
+#help ul{margin:0;padding-inline-start:22px}
+#help .warn{margin-top:14px;background:var(--card);border-inline-start:4px solid var(--gold);padding:8px 12px}
+#help .ft{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
+#help .ft label{display:flex;gap:8px;align-items:center;color:var(--dim);min-height:44px}
+#help input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{background:var(--bg)}
+</style>
+<div id="help" role="dialog" aria-label="تعليمات الاستخدام"><div class="hb"><h2>تعليمات الاستخدام</h2><div id="htext"></div>
+<div class="ft"><label><input type="checkbox" id="hHide">لا تظهر مرة أخرى</label><button type="button" class="btn p" id="hClose">إغلاق</button></div></div></div>
 <button id="gear" title="الإعدادات (مفتاح S)" aria-label="الإعدادات">⚙</button>
 <div id="set"><form id="f">
 <h2>إعدادات الشاشة</h2><div class="note">تُحفظ في هذا الجهاز. افتح هذه اللوحة بالمفتاح S أو بالزر في الزاوية.</div>
@@ -198,6 +213,7 @@ html[data-l=portrait] #otitle{font-size:8vw}html[data-l=portrait] #obig{font-siz
 <button class="btn p" type="submit">حفظ وإغلاق</button>
 <button type="button" class="btn" id="fs">ملء الشاشة</button>
 <button type="button" class="btn" id="reset">استعادة الافتراضي</button>
+<button type="button" class="btn" id="hBtn">التعليمات</button>
 </div>
 <div class="note">التوقيتات محسوبة فلكياً؛ طابِقها مرة واحدة مع تقويم وزارة الأوقاف وعدّل الدقائق أعلاه عند الحاجة.</div>
 </form></div>
@@ -375,7 +391,7 @@ const QDEF={on:false,r:FB,s:2,vol:70,stop:5,end:'repeat',net:true};
 let Q={...QDEF};
 const qLoad=()=>{try{Q={...QDEF,...JSON.parse(localStorage.getItem('masjidQuran')||'{}')}}catch(e){}};qLoad();
 const qSave=()=>{try{localStorage.setItem('masjidQuran',JSON.stringify(Q))}catch(e){}};
-const API=window.masjid||null,isPlayer=location.hash!=='#settings';
+const API=window.masjid||null,isPlayer=location.hash!=='#settings'&&location.hash!=='#help';
 let LIB={files:{},downloading:[]},DL={};
 const sname=s=>'سورة '+SURAHS[s-1],pad=s=>String(s).padStart(3,'0');
 const local=(r,s)=>LIB.files[r]?.[s]?.url||null;
@@ -452,6 +468,23 @@ if(!API)$('alPick').style.display='none';
 $('alTest').addEventListener('click',()=>{read();alFire('adhan','المغرب')});
 $('alTest2').addEventListener('click',()=>{read();alFire('iqama','المغرب',C.alIq||5)});
 if(!API){$('alIcs').style.display='inline-flex';$('alNote').textContent='يُسمع التنبيه والصفحة مفتوحة فقط. ولتنبيهك والجوال مقفل، اضغط «إضافة التنبيهات إلى تقويم الآيفون» ثم «اشتراك»، وأوقف خيار «إزالة التنبيهات» ثم «إضافة». يُحدَّث التقويم وحده كل شهر، فيبقى دائماً.'}
+/* ===== التعليمات ===== */
+const HELP_PC=`<h3>الوصول إلى البرنامج</h3><ul><li>أيقونة الهلال بجانب ساعة ويندوز. إن لم تظهر فاضغط السهم «^».</li><li>الضغط عليها يفتح الإعدادات، والزر الأيمن يفتح القائمة.</li></ul>
+<h3>طريقة العرض</h3><ul><li>خلفية لسطح المكتب: اضغط مفتاح ويندوز مع حرف D لترى الشاشة.</li><li>نافذة بملء الشاشة للتلفزيون، والخروج منها بمفتاح Esc.</li></ul>
+<h3>التنبيهات</h3><ul><li>نافذة صغيرة فوق كل النوافذ عند الأذان، وقبل الإقامة بخمس دقائق.</li><li>صوت الأذان جزئي أو كامل أو بدون صوت.</li><li>«اختيار ملف الأذان» لصوت المؤذن الذي تحبه.</li></ul>
+<h3>التلاوة</h3><ul><li>فعّلها من قسم «الاستماع للقرآن»، واختر القارئ والسورة.</li><li>تتوقف قبل الأذان وتعود بعد الصلاة.</li></ul>
+<div class="warn">تنبيه: لا يعمل التنبيه والجهاز في وضع السكون.</div>`;
+const HELP_IOS=`<h3>التثبيت أول مرة</h3><ul><li>افتح الرابط من سفاري، ثم «···»، ثم «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية».</li></ul>
+<h3>الاستخدام</h3><ul><li>الإعدادات من زر الترس الباهت أسفل الشاشة.</li><li>للتلاوة: فعّلها، ثم المس زر «اضغط لتشغيل التلاوة».</li><li>لتبقى الشاشة مضاءة: القفل التلقائي على «أبداً».</li></ul>
+<h3>تنبيهات والجوال مقفل</h3><ul><li>من الإعدادات: «إضافة التنبيهات إلى تقويم الآيفون»، ثم «اشتراك».</li><li>أوقف «إزالة التنبيهات»، ثم «إضافة».</li></ul>`;
+$('htext').innerHTML=API?HELP_PC:HELP_IOS;
+const helpHidden=()=>{try{return localStorage.getItem('masjidHelpHide')==='1'}catch(e){return false}};
+function showHelp(){$('hHide').checked=helpHidden();$('help').classList.add('show')}
+$('hClose').addEventListener('click',()=>{const h=$('hHide').checked;try{localStorage.setItem('masjidHelpHide',h?'1':'0')}catch(e){}
+ if(API&&API.helpHide)API.helpHide(h);$('help').classList.remove('show');if(location.hash==='#help')window.close()});
+$('hBtn').addEventListener('click',()=>{if(API&&API.helpOpen)API.helpOpen();else{closeS();showHelp()}});
+if(location.hash==='#help'){document.documentElement.classList.add('helpOnly');showHelp()}
+else if(!API&&isPlayer&&!helpHidden())showHelp();
 /* إبقاء الشاشة مضاءة إن سمح المتصفح */
 async function wake(){try{await navigator.wakeLock?.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&wake());wake();
