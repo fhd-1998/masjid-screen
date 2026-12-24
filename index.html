@@ -42,7 +42,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3vw;a
 input[type=range]{accent-color:var(--gold)}
 #qctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1vh}.qb{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--gold);background:var(--card);color:var(--gold);font:700 15px Tajawal,sans-serif;cursor:pointer}.qb.on{background:var(--gold);color:var(--bg)}
 html[data-l=portrait] .qb{font-size:3.6vw;min-height:44px}
-#qtap{margin-top:1.5vh;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--gold);background:var(--card);color:var(--gold);font:700 16px Tajawal,sans-serif;cursor:pointer}
+#qtap,#altap{margin-top:1vh;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--gold);background:var(--card);color:var(--gold);font:700 16px Tajawal,sans-serif;cursor:pointer}
+#qtap[hidden],#altap[hidden]{display:none}
 #qnow{font-size:1.5vw;color:var(--dim);margin-top:1.5vh;min-height:2.2vw}
 #panel{border-inline-start:2px solid var(--line);padding-inline-start:3vw;min-height:0;max-height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:center;transition:opacity .6s}
 .ptitle{font-size:1.8vw;color:var(--gold);margin-bottom:1.5vh;font-weight:700}
@@ -54,7 +55,7 @@ html[data-l=portrait] .qb{font-size:3.6vw;min-height:44px}
 <main>
 <section id="clockbox"><div><span id="clock" class="num">--:--</span><span id="ampm"></span></div>
 <div id="nextlbl">الصلاة القادمة: <span id="nextname"></span></div>
-<div id="count" class="num"></div><div id="qnow"></div><button id="qtap" type="button" hidden>🔊 اضغط لتشغيل التلاوة</button><div id="qctl"><button type="button" class="qb" id="qbQ">▶ القرآن</button><button type="button" class="qb" id="qbR">▶ الرقية الشرعية</button><button type="button" class="qb" id="qbS">⏹ إيقاف</button></div></section>
+<div id="count" class="num"></div><div id="qnow"></div><button id="qtap" type="button" hidden>🔊 اضغط لتشغيل التلاوة</button><button id="altap" type="button" hidden>🔔 المس هنا لتفعيل صوت الأذان</button><div id="qctl"><button type="button" class="qb" id="qbQ">▶ القرآن</button><button type="button" class="qb" id="qbR">▶ الرقية الشرعية</button><button type="button" class="qb" id="qbS">⏹ إيقاف</button></div></section>
 <section id="panel"><div class="ptitle" id="ptitle"></div><div class="ptext" id="ptext"></div><div class="psrc" id="psrc"></div></section>
 </main>
 <style>
@@ -82,7 +83,7 @@ html[data-l=landscape] .b{padding:.4vh .4vw}html[data-l=landscape] .bl{font-size
 html[data-l=landscape] #qctl .qb{min-height:36px;font-size:14px}
 html[data-l=landscape] #panel{display:none}html[data-l=landscape] main{grid-template-columns:1fr}html[data-l=landscape] #clockbox{justify-self:center}
 html[data-l=landscape] #clock{font-size:9vw}html[data-l=landscape] #ampm{font-size:2vw}html[data-l=landscape] #count{font-size:3vw}
-html[data-l=landscape] #gear{min-height:34px;padding:0 10px;font-size:13px;bottom:4px;left:4px}}
+html[data-l=landscape] #gear{min-height:34px;padding:0 10px;font-size:13px}}
 /* ===== العرض الطولي للشاشة العمودية ===== */
 html[data-l=portrait] #app{grid-template-rows:auto auto auto auto minmax(0,1fr);padding:1.5vh 4vw;gap:1.2vh}
 html[data-l=portrait] main{display:contents}
@@ -128,6 +129,16 @@ html[data-l=portrait] #otitle{font-size:8vw}html[data-l=portrait] #obig{font-siz
 
 <style>
 #gear{position:fixed;bottom:10px;left:10px;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font:700 16px Tajawal,sans-serif;cursor:pointer;opacity:.92;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* الزر في مكان خالٍ حتى لا يغطي المواعيد */
+html[data-l=landscape] #gear{bottom:auto;top:1.6vh;left:50%;transform:translateX(-50%)}
+html[data-l=portrait] #gear{bottom:6px;left:50%;transform:translateX(-50%)}
+html[data-l=portrait] #app{padding-bottom:56px}
+html[data-l=portrait] .bv small{font-size:.42em;margin:0 .15em}
+@media (max-height:520px) and (orientation:landscape){html[data-l=landscape] #gear{top:3px}}
+@media (max-width:480px) and (orientation:portrait){html[data-l=portrait] #app{gap:.8vh}html[data-l=portrait] #qctl{margin-top:.4vh}
+html[data-l=portrait] #clock{font-size:13vw;line-height:1.1}html[data-l=portrait] .t{line-height:1.25}html[data-l=portrait] .b{padding:.3vh .5vw;line-height:1.35}}
+@media (max-height:600px) and (orientation:portrait){html[data-l=portrait] #app{gap:.5vh;padding-top:.6vh;padding-bottom:44px}html[data-l=portrait] #gear{min-height:38px;bottom:3px}html[data-l=portrait] #nextlbl{margin-top:0;line-height:1.2}html[data-l=portrait] #mname{font-size:5.5vw;line-height:1.2}html[data-l=portrait] .t .a{font-size:6vw}html[data-l=portrait] .t .i{font-size:5.4vw}html[data-l=portrait] .t .n{font-size:5vw}html[data-l=portrait] #qnow{margin-top:0;min-height:0}}
+@media (max-height:740px) and (orientation:portrait){html[data-l=portrait] #panel{display:none}}
 #gear:hover,#gear:focus-visible{opacity:1;outline:2px solid var(--gold)}
 #set{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;overflow:auto;padding:24px 16px}
 #set.show{display:block}
@@ -196,8 +207,8 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <label>نافذة تنبيه فوق كل النوافذ<select id="alWin"><option value="1">نعم</option><option value="0">لا</option></select></label>
 <label>مستوى صوت التنبيه<input id="alVol" type="range" min="0" max="100" step="5"></label>
 </div>
-<div class="row"><button type="button" class="btn" id="alPick">اختيار ملف الأذان</button><button type="button" class="btn" id="alTest">تجربة تنبيه الأذان</button><button type="button" class="btn" id="alTest2">تجربة تنبيه الإقامة</button><a class="btn" id="alIcs" href="webcal://fhd-1998.github.io/masjid-screen/mawaqit.ics" style="display:none;align-items:center;text-decoration:none">إضافة التنبيهات إلى تقويم الآيفون</a></div>
-<div class="note" id="alFile"></div><div class="note" id="alNote">يُسمع التنبيه وتظهر نافذته ما دام البرنامج يعمل والجهاز ليس في وضع السكون. اترك خانة الإقامة 0 لإلغاء تنبيهها.</div>
+<div class="row"><button type="button" class="btn" id="alPick">اختيار ملف الأذان</button><button type="button" class="btn" id="alDef" style="display:none">العودة إلى الأذان المحفوظ</button><button type="button" class="btn" id="alTest">تجربة تنبيه الأذان</button><button type="button" class="btn" id="alTest2">تجربة تنبيه الإقامة</button><button type="button" class="btn" id="alStopB">إيقاف الصوت</button><a class="btn" id="alIcs" href="webcal://fhd-1998.github.io/masjid-screen/mawaqit.ics" style="display:none;align-items:center;text-decoration:none">إضافة التنبيهات إلى تقويم الآيفون</a></div>
+<div class="note" id="alFile"></div><div class="note">تسجيل الأذان المحفوظ: أندرولر، من ويكيميديا كومنز، برخصة المشاع الإبداعي (نَسب المصنَّف والمشاركة بالمثل 4.0)، وحُوِّل إلى صيغة أخرى. <a href="https://commons.wikimedia.org/wiki/File:Azan.ogg" target="_blank" rel="noopener">المصدر</a> و<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">الرخصة</a></div><div class="note" id="alNote">يُسمع التنبيه وتظهر نافذته ما دام البرنامج يعمل والجهاز ليس في وضع السكون. اترك خانة الإقامة 0 لإلغاء تنبيهها.</div>
 <h3>الاستماع للقرآن</h3>
 <div class="g">
 <label>تشغيل التلاوة<select id="q_on"><option value="1">نعم</option><option value="0">لا</option></select></label>
@@ -401,7 +412,6 @@ document.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>
  lastKey='';cardT=0;closeS();tick()}));
 /* ===== الاستماع للقرآن ===== */
 const SURAHS='الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس'.split(' ').map(x=>x.replace('_',' '));
-const RECITERS_OLD=[['nasser_bin_ali_alqatami','ناصر القطامي'],['mishaari_raashid_al_3afaasee','مشاري العفاسي'],['abdurrahmaan_as-sudays','عبدالرحمن السديس'],['sa3ood_al-shuraym','سعود الشريم'],['maher_almu3aiqly/year1440','ماهر المعيقلي'],['ahmed_ibn_3ali_al-3ajamy','أحمد العجمي'],['abu_bakr_ash-shaatree','أبو بكر الشاطري'],['yasser_ad-dussary','ياسر الدوسري']];
 const RECITERS=[['sa3d_al-ghaamidi/complete','سعد الغامدي'],['nasser_bin_ali_alqatami','ناصر القطامي'],['muhammad_siddeeq_al-minshaawee','محمد صديق المنشاوي'],['mostafa_ismaeel','مصطفى إسماعيل'],['abdul_basit_murattal','عبدالباسط عبدالصمد']];
 const RN=Object.fromEntries(RECITERS),BASE='https://download.quranicaudio.com/quran/',FB='nasser_bin_ali_alqatami';
 const QDEF={on:false,r:FB,s:2,vol:70,stop:5,end:'repeat',net:true,mode:'quran',rr:'Ghamadi_40kbps',auto:false};
@@ -445,14 +455,13 @@ $('qbQ').addEventListener('click',()=>qSet(true,'quran'));
 $('qbR').addEventListener('click',()=>qSet(true,'ruqyah'));
 $('qbS').addEventListener('click',()=>{qSet(false);au.pause()});
 if(API&&API.onCmd)API.onCmd(c=>{if(c==='quran')qSet(true,'quran');else if(c==='ruqyah')qSet(true,'ruqyah');else if(c==='stop'){qSet(false);au.pause()}else if(c==='stopAdhan')alStopNow()});
-if(API&&isPlayer&&Q.auto){Q.on=true;Q.mode='quran';Q.s=2;qSave()}
 /* المشغّل: يعمل في شاشة العرض فقط */
 const au=new Audio();au.preload='auto';let cur=null,pend=null,fail=0;
+function tryPlay(){au.play().then(()=>{$('qtap').hidden=true}).catch(e=>{if(e&&e.name==='NotAllowedError')$('qtap').hidden=false})}
+$('qtap').addEventListener('click',tryPlay);
 const posKey=(r,s)=>'masjidQuranPos:'+r+':'+s;
 function srcFor(r,s){const l=local(r,s);if(l)return{r,s,url:l};if(Q.net||!API)return{r,s,url:BASE+r+'/'+pad(s)+'.mp3',net:true};const f=local(FB,2);return f?{r:FB,s:2,url:f}:null}
 function qStart(c,want){c.want=want||(cur&&cur.want);cur=c;au.src=c.url;const p=+localStorage.getItem(posKey(c.r,c.s))||0;pend=p>5?p:0;au.volume=Q.vol/100;tryPlay()}
-function tryPlay(){au.play().then(()=>{$('qtap').hidden=true}).catch(e=>{if(e&&e.name==='NotAllowedError')$('qtap').hidden=false})}
-$('qtap').addEventListener('click',()=>{tryPlay()});
 au.addEventListener('loadedmetadata',()=>{if(pend&&pend<au.duration-3)au.currentTime=pend;pend=0});
 au.addEventListener('playing',()=>{fail=0});
 au.addEventListener('ended',()=>{if(!cur)return;if(cur.rq){rqI=(rqI+1)%RQ.length;try{localStorage.setItem('masjidRuqyahPos',String(rqI))}catch(e){}cur=null;qTick(true);return}localStorage.removeItem(posKey(cur.r,cur.s));
@@ -463,10 +472,10 @@ au.addEventListener('error',()=>{if(!cur)return;fail++;if(cur.rq){cur={...cur,de
 let qLast=0;
 function qTick(force){
  if(!isPlayer)return;const n=now(),t=n.getTime(),ph=phase(n);
- const ok=Q.on&&ph.p==='normal'&&(ph.nx.a-t)>Q.stop*6e4&&shift===0;
+ const ok=Q.on&&ph.p==='normal'&&(ph.nx.a-t)>Q.stop*6e4&&shift===0&&!alBusy();
  au.volume=Q.vol/100;
  if(ok){const wk=Q.r+'/'+Q.s,local1=local(Q.r,Q.s);
-  if(Q.mode==='ruqyah'){const rk='rq:'+Q.rr+':'+rqI;if(!cur||cur.want!==rk){fail=0;cur={rq:true,want:rk,url:rqUrl(rqI)};au.src=cur.url;pend=0;au.volume=Q.vol/100;au.play().catch(()=>{})}else if(!cur.dead&&au.paused&&!au.ended&&$('qtap').hidden)tryPlay()}
+  if(Q.mode==='ruqyah'){const rk='rq:'+Q.rr+':'+rqI;if(!cur||cur.want!==rk){fail=0;cur={rq:true,want:rk,url:rqUrl(rqI)};au.src=cur.url;pend=0;au.volume=Q.vol/100;tryPlay()}else if(!cur.dead&&au.paused&&!au.ended&&$('qtap').hidden)tryPlay()}
   else if(!cur||cur.want!==wk||(local1&&cur.url!==local1)){const c=srcFor(Q.r,Q.s);if(c){fail=0;qStart(c,wk)}}
   else if(!cur.dead&&au.paused&&!au.ended&&$('qtap').hidden)tryPlay()}
  else{if(!au.paused)au.pause();$('qtap').hidden=true}
@@ -476,27 +485,39 @@ function qTick(force){
  if(t-qLast>5000){qLast=t;try{if(playing&&!cur.rq)localStorage.setItem(posKey(cur.r,cur.s),String(Math.floor(au.currentTime)));
   localStorage.setItem('masjidQuranNow',JSON.stringify({at:Date.now(),txt:playing?(cur.rq?'تُتلى الرقية الشرعية بصوت '+RQN[Q.rr]:'يُتلى '+sname(cur.s)+' بصوت '+RN[cur.r]):!Q.on?'التلاوة مطفأة':!ok?'متوقفة مؤقتاً لوقت الصلاة':cur&&cur.dead?'تعذّر التشغيل، تأكد من الإنترنت أو نزّل السورة':'جارٍ التحميل…'}))}catch(e){}}}
 addEventListener('storage',e=>{if(e.key==='masjidQuran'){qLoad();if(isPlayer)qTick(true);else qFill()}else if(e.key==='masjidQuranNow'&&!isPlayer)qUI()});
-setInterval(qTick,1000);qRefresh().then(()=>qTick(true));
+(async()=>{if(API&&isPlayer&&await API.firstOpen()){Q.on=Q.auto;if(Q.auto){Q.mode='quran';Q.s=2}qSave()}
+ await qRefresh();qTick(true);setInterval(qTick,1000)})();
 /* ===== تنبيهات الأذان والإقامة ===== */
-let ADHAN=null;const alInfo=r=>{ADHAN=r&&r.url||null;$('alFile').textContent=API?(ADHAN?'ملف الأذان: الملف الذي اخترته.':'ملف الأذان: لم تختر ملفاً بعد، فتُستخدم نغمة قصيرة. اضغط «اختيار ملف الأذان» واختر تسجيلاً بصوت المؤذن الذي تحبه.'):''};
-if(API&&API.adhanInfo)API.adhanInfo().then(alInfo);
+const ADHAN_DEF='adhan.mp3',PARTIAL_S=31;
+let ADHAN=null;const alInfo=r=>{ADHAN=r&&r.url||null;$('alFile').textContent=ADHAN?'ملف الأذان: الملف الذي اخترته.':'ملف الأذان: التسجيل المحفوظ مع البرنامج.'+(API?' ويمكنك اختيار تسجيل بصوت المؤذن الذي تحبه.':'');$('alDef').style.display=ADHAN?'':'none'};
+alInfo(null);if(API)API.adhanInfo().then(alInfo);
 addEventListener('storage',e=>{if(e.key==='masjidAdhan'&&API)API.adhanInfo().then(alInfo)});
-const al=new Audio();al.preload='auto';let alStop=null;const fired=new Set();
-function alSound(kind){if(kind==='adhan'&&C.alSound==='off')return;clearTimeout(alStop);al.pause();
- al.src=kind==='adhan'&&ADHAN?ADHAN:'chime.mp3';al.volume=C.alVol/100;al.currentTime=0;al.play().catch(()=>{});
- if(kind==='adhan'&&C.alSound==='partial')alStop=setTimeout(()=>{let v=al.volume;const f=setInterval(()=>{v-=.05;if(v<=0){clearInterval(f);al.pause()}else al.volume=v},120)},20000)}
-function alStopNow(){clearTimeout(alStop);al.pause()}
-let unlocked=false;addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;for(const a of [al,au]){if(!a.src||a.paused){const m=a.muted;a.muted=true;if(!a.src)a.src='chime.mp3';a.play().then(()=>{a.pause();a.muted=m}).catch(()=>{a.muted=m})}}},true);
+const al=new Audio();al.preload='auto';let alKind='',alFade=null,unlocked=!!API;
+const alBusy=()=>!al.paused&&!al.ended&&!al.muted;
+function alStopNow(){clearInterval(alFade);alFade=null;al.pause()}
+function alSound(kind){if(kind==='adhan'&&C.alSound==='off')return;alStopNow();au.pause();alKind=kind;
+ al.src=kind==='adhan'?ADHAN||ADHAN_DEF:'chime.mp3';al.muted=false;al.volume=C.alVol/100;
+ al.play().then(()=>{unlocked=true;$('altap').hidden=true}).catch(e=>{if(e&&e.name==='NotAllowedError'&&isPlayer)$('altap').hidden=false})}
+/* الأذان الجزئي: ينخفض الصوت تدريجياً ثم يقف بعد التكبيرات الأولى */
+al.addEventListener('timeupdate',()=>{if(alKind!=='adhan'||C.alSound!=='partial'||alFade||al.paused||al.currentTime<PARTIAL_S-1.2)return;
+ let v=al.volume;const st=v/10;alFade=setInterval(()=>{v-=st;if(v<=0)alStopNow();else al.volume=v},120)});
+/* إن تعذّر ملف الأذان نستخدم التسجيل المحفوظ ثم النغمة */
+al.addEventListener('error',()=>{if(alKind!=='adhan')return;if(ADHAN){ADHAN=null;alSound('adhan')}else{alKind='chime';al.src='chime.mp3';al.play().catch(()=>{})}});
+/* سفاري لا يسمح بالصوت إلا بعد لمسة، فنفتحه بصمت عند أول لمسة */
+function unlock(){if(unlocked||!al.paused)return;al.muted=true;al.src='chime.mp3';al.play().then(()=>{unlocked=true;$('altap').hidden=true;if(al.muted){al.pause();al.muted=false}}).catch(()=>{al.muted=false})}
+if(!API){addEventListener('click',unlock,true);$('altap').hidden=!isPlayer}
 function alFire(kind,nm,iqMin){
  const title=kind==='adhan'?'حان الآن موعد أذان '+nm:'إقامة '+nm+' بعد '+iqMin+' دقائق',body=kind==='adhan'?'اللهم ربّ هذه الدعوة التامة والصلاة القائمة':'أغلق هاتفك، واستعد للصلاة';
- alSound(kind);if(C.alWin&&API&&API.alert)API.alert({title,body,kind});
+ alSound(kind);if(C.alWin&&API&&API.alert)API.alert({title,body,kind,secs:kind!=='adhan'||C.alSound==='off'?60:C.alSound==='partial'?45:200});
  else if(!API&&'Notification' in window&&Notification.permission==='granted'){try{new Notification(title,{body})}catch(e){}}}
 function alTick(){if(!isPlayer||shift!==0)return;const n=now(),t=n.getTime(),{ev}=schedule(n);
  for(const e of ev){const nm=e.jm?'الجمعة':NAMES[e.k],day=n.toDateString();
-  const k1=day+e.k+'a';if(t>=e.a&&t<e.a+60e3&&!fired.has(k1)){fired.add(k1);alFire('adhan',nm)}
-  if(!e.jm&&C.alIq>0){const at=e.iq-C.alIq*6e4,k2=day+e.k+'i';if(at>e.a&&t>=at&&t<at+60e3&&!fired.has(k2)){fired.add(k2);alFire('iqama',nm,C.alIq)}}}}
+  const k1=day+e.k+'a';if(t>=e.a&&t<e.a+90e3&&!fired.has(k1)){fired.add(k1);alFire('adhan',nm)}
+  if(!e.jm&&C.alIq>0){const at=e.iq-C.alIq*6e4,k2=day+e.k+'i';if(at>e.a&&t>=at&&t<at+90e3&&!fired.has(k2)){fired.add(k2);alFire('iqama',nm,C.alIq)}}}}
 setInterval(alTick,1000);
 $('alPick').addEventListener('click',async()=>{if(!API)return;const r=await API.adhanPick();alInfo(r);try{localStorage.setItem('masjidAdhan',String(Date.now()))}catch(e){}});
+$('alDef').addEventListener('click',async()=>{if(!API)return;alInfo(await API.adhanReset());try{localStorage.setItem('masjidAdhan',String(Date.now()))}catch(e){}});
+$('alStopB').addEventListener('click',()=>{alStopNow();if(API)API.alertClose()});
 if(!API)$('alPick').style.display='none';
 $('oclose').addEventListener('click',()=>{alStopNow();const n=now(),ph=phase(n);if(ph.e)overDismiss=n.toDateString()+ph.e.k;$('over').className=''});
 $('alTest').addEventListener('click',()=>{read();alFire('adhan','المغرب')});
@@ -509,7 +530,7 @@ const HELP_PC=`<h3>الوصول إلى البرنامج</h3><ul><li>أيقونة
 <h3>التلاوة</h3><ul><li>فعّلها من قسم «الاستماع للقرآن»، واختر القارئ والسورة.</li><li>تتوقف قبل الأذان وتعود بعد الصلاة.</li></ul>
 <div class="warn">تنبيه: لا يعمل التنبيه والجهاز في وضع السكون.</div>`;
 const HELP_IOS=`<h3>التثبيت أول مرة</h3><ul><li>افتح الرابط من سفاري، ثم «···»، ثم «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية».</li></ul>
-<h3>الاستخدام</h3><ul><li>الإعدادات من زر الترس الباهت أسفل الشاشة.</li><li>للتلاوة: فعّلها، ثم المس زر «اضغط لتشغيل التلاوة».</li><li>لتبقى الشاشة مضاءة: القفل التلقائي على «أبداً».</li></ul>
+<h3>الاستخدام</h3><ul><li>الإعدادات من زر «الإعدادات» أسفل الشاشة.</li><li>للتلاوة: فعّلها، ثم المس زر «اضغط لتشغيل التلاوة».</li><li>لتبقى الشاشة مضاءة: القفل التلقائي على «أبداً».</li></ul>
 <h3>تنبيهات والجوال مقفل</h3><ul><li>من الإعدادات: «إضافة التنبيهات إلى تقويم الآيفون»، ثم «اشتراك».</li><li>أوقف «إزالة التنبيهات»، ثم «إضافة».</li></ul>`;
 $('htext').innerHTML=API?HELP_PC:HELP_IOS;
 const helpHidden=()=>{try{return localStorage.getItem('masjidHelpHide')==='1'}catch(e){return false}};
