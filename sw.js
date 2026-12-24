@@ -1,6 +1,6 @@
 // يحفظ ملفات الشاشة في الجهاز لتعمل دون إنترنت
-const CACHE = 'masjid-1.7.2';
-const FILES = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'chime.mp3', 'adhan.mp3',
+const CACHE = 'masjid-1.7.3';
+const FILES = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'chime.mp3', 'adhan.mp3', 'install.mp4', 'usage.mp4', 'install.jpg', 'usage.jpg',
   'fonts/tajawal-400.woff2', 'fonts/tajawal-700.woff2', 'fonts/tajawal-800.woff2', 'fonts/amiri-400.woff2'];
 // cache: 'reload' يمنع حفظ نسخة قديمة من ذاكرة المتصفح عند التحديث
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });

@@ -10,6 +10,12 @@
 <meta name="apple-mobile-web-app-title" content="شاشة المسجد">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FBF3D5">
+<meta property="og:title" content="شاشة المسجد">
+<meta property="og:description" content="مواقيت الصلاة والإقامة على الآيفون. افتح الرابط في سفاري واتبع الفيديو للتثبيت.">
+<meta property="og:image" content="https://fhd-1998.github.io/masjid-screen/icon-512.png">
+<meta property="og:url" content="https://fhd-1998.github.io/masjid-screen/">
+<style>#vid{margin:8px 0 4px;text-align:center}#vid video{height:min(56vh,560px);max-width:100%;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+#vid .vt{display:flex;gap:8px;justify-content:center;margin-bottom:10px}#vid .vt button{flex:1;max-width:190px;min-height:44px;border-radius:22px;border:1px solid var(--gold);background:var(--card);color:var(--gold);font:700 15px Tajawal,sans-serif}#vid .vt button.on{background:var(--gold);color:var(--bg)}</style>
 <title>شاشة المسجد</title>
 <meta name="claude:search" content="شاشة عرض أوقات الصلاة للمساجد تعمل على أي تلفزيون عبر المتصفح. تعرض الساعة والتاريخ الهجري وأوقات الأذان والإقامة، والعد التنازلي، وتنتقل تلقائياً إلى شاشة الإقامة ثم أذكار ما بعد الصلاة والسنن الرواتب. تصميم داكن بلون ذهبي هادئ يشبه ساعات المساجد الإلكترونية.">
 <style>@font-face{font-family:Tajawal;src:url(fonts/tajawal-400.woff2);font-weight:400}@font-face{font-family:Tajawal;src:url(fonts/tajawal-700.woff2);font-weight:700}@font-face{font-family:Tajawal;src:url(fonts/tajawal-800.woff2);font-weight:800}@font-face{font-family:Amiri;src:url(fonts/amiri-400.woff2)}</style>
@@ -139,6 +145,7 @@ html[data-l=portrait] .bv small{font-size:.42em;margin:0 .15em}
 html[data-l=portrait] #clock{font-size:13vw;line-height:1.1}html[data-l=portrait] .t{line-height:1.25}html[data-l=portrait] .b{padding:.3vh .5vw;line-height:1.35}}
 @media (max-height:600px) and (orientation:portrait){html[data-l=portrait] #app{gap:.5vh;padding-top:.6vh;padding-bottom:44px}html[data-l=portrait] #gear{min-height:38px;bottom:3px}html[data-l=portrait] #nextlbl{margin-top:0;line-height:1.2}html[data-l=portrait] #mname{font-size:5.5vw;line-height:1.2}html[data-l=portrait] .t .a{font-size:6vw}html[data-l=portrait] .t .i{font-size:5.4vw}html[data-l=portrait] .t .n{font-size:5vw}html[data-l=portrait] #qnow{margin-top:0;min-height:0}}
 @media (max-height:740px) and (orientation:portrait){html[data-l=portrait] #panel{display:none}}
+body:has(#set.show) #gear,body:has(#help.show) #gear{display:none}
 #gear:hover,#gear:focus-visible{opacity:1;outline:2px solid var(--gold)}
 #set{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;overflow:auto;padding:24px 16px}
 #set.show{display:block}
@@ -167,7 +174,7 @@ html[data-l=portrait] #clock{font-size:13vw;line-height:1.1}html[data-l=portrait
 #help input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{background:var(--bg)}
 </style>
-<div id="help" role="dialog" aria-label="تعليمات الاستخدام"><div class="hb"><h2>تعليمات الاستخدام</h2><div id="htext"></div>
+<div id="help" role="dialog" aria-label="تعليمات الاستخدام"><div class="hb"><h2>تعليمات الاستخدام</h2><div id="vid"><div class="vt"><button type="button" data-v="install">فيديو التثبيت</button><button type="button" data-v="usage">فيديو الاستخدام</button></div><video muted playsinline controls preload="metadata"></video></div><div id="htext"></div>
 <div class="ft"><label><input type="checkbox" id="hHide">لا تظهر مرة أخرى</label><button type="button" class="btn p" id="hClose">إغلاق</button></div></div></div>
 <button id="gear" title="الإعدادات (مفتاح S)" aria-label="الإعدادات">⚙ الإعدادات</button>
 <div id="set"><form id="f">
@@ -243,7 +250,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <button type="button" class="btn" id="hBtn">التعليمات</button>
 </div>
 <div class="note">التوقيتات محسوبة فلكياً؛ طابِقها مرة واحدة مع تقويم وزارة الأوقاف وعدّل الدقائق أعلاه عند الحاجة.</div>
-<div class="note">إصدار الآيفون: 1.7.2 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
+<div class="note">إصدار الآيفون: 1.7.3 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
 
 <script>
 {
@@ -547,6 +554,16 @@ if(location.hash==='#settings')openS();
 tick();setInterval(tick,1000);
 window.masjidIdle=()=>al.paused&&au.paused&&!document.querySelector('#set.show,#help.show');
 }
+</script>
+<script>
+/* الفيديو: التثبيت لمن يفتح الرابط من سفاري، والاستخدام لمن يفتح التطبيق من أيقونته */
+{const help=document.getElementById('help'),v=document.querySelector('#vid video'),bs=[...document.querySelectorAll('#vid button')];
+ const shown=()=>help.classList.contains('show');
+ const pick=k=>{bs.forEach(b=>b.classList.toggle('on',b.dataset.v===k));v.poster=k+'.jpg';v.src=k+'.mp4';v.muted=true;if(shown())v.play().catch(()=>{})};
+ bs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.v)));
+ const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ const start=()=>shown()?pick(app?'usage':'install'):v.pause();
+ let was=shown();new MutationObserver(()=>{if(shown()!==was){was=shown();start()}}).observe(help,{attributes:true,attributeFilter:['class']});if(was)start()}
 </script>
 <script>
 /* التحديث التلقائي: نبحث عن إصدار جديد عند كل عودة إلى الشاشة وكل ربع ساعة، ثم نعيد فتحها حين لا يوجد صوت ولا إعدادات مفتوحة */
