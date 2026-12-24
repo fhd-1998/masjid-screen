@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شاشة المسجد">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FBF3D5">
 <title>شاشة المسجد</title>
 <meta name="claude:search" content="شاشة عرض أوقات الصلاة للمساجد تعمل على أي تلفزيون عبر المتصفح. تعرض الساعة والتاريخ الهجري وأوقات الأذان والإقامة، والعد التنازلي، وتنتقل تلقائياً إلى شاشة الإقامة ثم أذكار ما بعد الصلاة والسنن الرواتب. تصميم داكن بلون ذهبي هادئ يشبه ساعات المساجد الإلكترونية.">
 <style>@font-face{font-family:Tajawal;src:url(fonts/tajawal-400.woff2);font-weight:400}@font-face{font-family:Tajawal;src:url(fonts/tajawal-700.woff2);font-weight:700}@font-face{font-family:Tajawal;src:url(fonts/tajawal-800.woff2);font-weight:800}@font-face{font-family:Amiri;src:url(fonts/amiri-400.woff2)}</style>
@@ -35,6 +42,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3vw;a
 input[type=range]{accent-color:var(--gold)}
 #qctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1vh}.qb{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--gold);background:var(--card);color:var(--gold);font:700 15px Tajawal,sans-serif;cursor:pointer}.qb.on{background:var(--gold);color:var(--bg)}
 html[data-l=portrait] .qb{font-size:3.6vw;min-height:44px}
+#qtap{margin-top:1.5vh;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--gold);background:var(--card);color:var(--gold);font:700 16px Tajawal,sans-serif;cursor:pointer}
 #qnow{font-size:1.5vw;color:var(--dim);margin-top:1.5vh;min-height:2.2vw}
 #panel{border-inline-start:2px solid var(--line);padding-inline-start:3vw;min-height:0;max-height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:center;transition:opacity .6s}
 .ptitle{font-size:1.8vw;color:var(--gold);margin-bottom:1.5vh;font-weight:700}
@@ -46,7 +54,7 @@ html[data-l=portrait] .qb{font-size:3.6vw;min-height:44px}
 <main>
 <section id="clockbox"><div><span id="clock" class="num">--:--</span><span id="ampm"></span></div>
 <div id="nextlbl">الصلاة القادمة: <span id="nextname"></span></div>
-<div id="count" class="num"></div><div id="qnow"></div><div id="qctl"><button type="button" class="qb" id="qbQ">▶ القرآن</button><button type="button" class="qb" id="qbR">▶ الرقية الشرعية</button><button type="button" class="qb" id="qbS">⏹ إيقاف</button></div></section>
+<div id="count" class="num"></div><div id="qnow"></div><button id="qtap" type="button" hidden>🔊 اضغط لتشغيل التلاوة</button><div id="qctl"><button type="button" class="qb" id="qbQ">▶ القرآن</button><button type="button" class="qb" id="qbR">▶ الرقية الشرعية</button><button type="button" class="qb" id="qbS">⏹ إيقاف</button></div></section>
 <section id="panel"><div class="ptitle" id="ptitle"></div><div class="ptext" id="ptext"></div><div class="psrc" id="psrc"></div></section>
 </main>
 <style>
@@ -188,7 +196,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <label>نافذة تنبيه فوق كل النوافذ<select id="alWin"><option value="1">نعم</option><option value="0">لا</option></select></label>
 <label>مستوى صوت التنبيه<input id="alVol" type="range" min="0" max="100" step="5"></label>
 </div>
-<div class="row"><button type="button" class="btn" id="alPick">اختيار ملف الأذان</button><button type="button" class="btn" id="alTest">تجربة تنبيه الأذان</button><button type="button" class="btn" id="alTest2">تجربة تنبيه الإقامة</button><a class="btn" id="alIcs" href="mawaqit.ics" style="display:none;align-items:center;text-decoration:none">إضافة التنبيهات إلى تقويم الآيفون</a></div>
+<div class="row"><button type="button" class="btn" id="alPick">اختيار ملف الأذان</button><button type="button" class="btn" id="alTest">تجربة تنبيه الأذان</button><button type="button" class="btn" id="alTest2">تجربة تنبيه الإقامة</button><a class="btn" id="alIcs" href="webcal://fhd-1998.github.io/masjid-screen/mawaqit.ics" style="display:none;align-items:center;text-decoration:none">إضافة التنبيهات إلى تقويم الآيفون</a></div>
 <div class="note" id="alFile"></div><div class="note" id="alNote">يُسمع التنبيه وتظهر نافذته ما دام البرنامج يعمل والجهاز ليس في وضع السكون. اترك خانة الإقامة 0 لإلغاء تنبيهها.</div>
 <h3>الاستماع للقرآن</h3>
 <div class="g">
@@ -209,7 +217,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 </div>
 <div class="note" id="q_stat"></div>
 <div class="note" id="q_saved"></div>
-<div class="note">تتوقف التلاوة تلقائياً قبل الأذان، ولا تعمل أثناء الأذان والإقامة والصلاة والأذكار، ثم تعود من حيث توقفت. سورة البقرة بصوت الشيخ ناصر القطامي محفوظة مع البرنامج وتعمل دون إنترنت.</div>
+<div class="note">تتوقف التلاوة تلقائياً قبل الأذان، ولا تعمل أثناء الأذان والإقامة والصلاة والأذكار، ثم تعود من حيث توقفت. على الآيفون تعمل التلاوة من الإنترنت، وتحتاج لمسة واحدة على زر «اضغط لتشغيل التلاوة» بعد فتح الشاشة.</div>
 <h3>معاينة الحالات</h3>
 <div class="row">
 <button type="button" class="btn" data-j="-15">قبل الأذان بـ15 ثانية</button>
@@ -420,7 +428,7 @@ function qUI(){
  $('q_dl').disabled=!!has||!!d&&d.state==='progress';$('q_del').disabled=kind!=='downloaded';
  $('q_dlB').style.display=API&&Q.s!==2?'':'none';
  const saved=[];for(const [r,n] of RECITERS){const ss=Object.keys(LIB.files[r]||{}).map(Number).sort((a,b)=>a-b);if(ss.length)saved.push(n+': '+ss.map(s=>SURAHS[s-1]).join('، '))}
- $('q_saved').textContent=API?(saved.length?'المحفوظ في الجهاز — '+saved.join(' | '):''):'التنزيل متاح في برنامج الويندوز فقط.'}
+ $('q_saved').textContent=API?(saved.length?'المحفوظ في الجهاز — '+saved.join(' | '):''):'تنزيل التلاوات متاح في برنامج الويندوز فقط.'}
 async function qDownload(r,s){if(!API)return;DL[r+'/'+s]={rid:r,s,state:'progress',pct:0};qUI();await API.quranDownload(r,s);qRefresh()}
 $('q_dl').addEventListener('click',()=>qDownload(Q.r,Q.s));
 $('q_dlB').addEventListener('click',()=>qDownload(Q.r,2));
@@ -442,7 +450,9 @@ if(API&&isPlayer&&Q.auto){Q.on=true;Q.mode='quran';Q.s=2;qSave()}
 const au=new Audio();au.preload='auto';let cur=null,pend=null,fail=0;
 const posKey=(r,s)=>'masjidQuranPos:'+r+':'+s;
 function srcFor(r,s){const l=local(r,s);if(l)return{r,s,url:l};if(Q.net||!API)return{r,s,url:BASE+r+'/'+pad(s)+'.mp3',net:true};const f=local(FB,2);return f?{r:FB,s:2,url:f}:null}
-function qStart(c,want){c.want=want||(cur&&cur.want);cur=c;au.src=c.url;const p=+localStorage.getItem(posKey(c.r,c.s))||0;pend=p>5?p:0;au.volume=Q.vol/100;au.play().catch(()=>{})}
+function qStart(c,want){c.want=want||(cur&&cur.want);cur=c;au.src=c.url;const p=+localStorage.getItem(posKey(c.r,c.s))||0;pend=p>5?p:0;au.volume=Q.vol/100;tryPlay()}
+function tryPlay(){au.play().then(()=>{$('qtap').hidden=true}).catch(e=>{if(e&&e.name==='NotAllowedError')$('qtap').hidden=false})}
+$('qtap').addEventListener('click',()=>{tryPlay()});
 au.addEventListener('loadedmetadata',()=>{if(pend&&pend<au.duration-3)au.currentTime=pend;pend=0});
 au.addEventListener('playing',()=>{fail=0});
 au.addEventListener('ended',()=>{if(!cur)return;if(cur.rq){rqI=(rqI+1)%RQ.length;try{localStorage.setItem('masjidRuqyahPos',String(rqI))}catch(e){}cur=null;qTick(true);return}localStorage.removeItem(posKey(cur.r,cur.s));
@@ -456,10 +466,10 @@ function qTick(force){
  const ok=Q.on&&ph.p==='normal'&&(ph.nx.a-t)>Q.stop*6e4&&shift===0;
  au.volume=Q.vol/100;
  if(ok){const wk=Q.r+'/'+Q.s,local1=local(Q.r,Q.s);
-  if(Q.mode==='ruqyah'){const rk='rq:'+Q.rr+':'+rqI;if(!cur||cur.want!==rk){fail=0;cur={rq:true,want:rk,url:rqUrl(rqI)};au.src=cur.url;pend=0;au.volume=Q.vol/100;au.play().catch(()=>{})}else if(!cur.dead&&au.paused&&!au.ended)au.play().catch(()=>{})}
+  if(Q.mode==='ruqyah'){const rk='rq:'+Q.rr+':'+rqI;if(!cur||cur.want!==rk){fail=0;cur={rq:true,want:rk,url:rqUrl(rqI)};au.src=cur.url;pend=0;au.volume=Q.vol/100;au.play().catch(()=>{})}else if(!cur.dead&&au.paused&&!au.ended&&$('qtap').hidden)tryPlay()}
   else if(!cur||cur.want!==wk||(local1&&cur.url!==local1)){const c=srcFor(Q.r,Q.s);if(c){fail=0;qStart(c,wk)}}
-  else if(!cur.dead&&au.paused&&!au.ended)au.play().catch(()=>{})}
- else if(!au.paused)au.pause();
+  else if(!cur.dead&&au.paused&&!au.ended&&$('qtap').hidden)tryPlay()}
+ else{if(!au.paused)au.pause();$('qtap').hidden=true}
  const playing=!au.paused&&cur&&!cur.dead;
  $('qnow').textContent=playing?(cur.rq?'🔊 الرقية الشرعية — الشيخ '+RQN[Q.rr]:'🔊 تلاوة '+sname(cur.s)+' — الشيخ '+RN[cur.r]):'';
  $('qbQ').classList.toggle('on',Q.on&&Q.mode!=='ruqyah');$('qbR').classList.toggle('on',Q.on&&Q.mode==='ruqyah');
@@ -491,7 +501,7 @@ if(!API)$('alPick').style.display='none';
 $('oclose').addEventListener('click',()=>{alStopNow();const n=now(),ph=phase(n);if(ph.e)overDismiss=n.toDateString()+ph.e.k;$('over').className=''});
 $('alTest').addEventListener('click',()=>{read();alFire('adhan','المغرب')});
 $('alTest2').addEventListener('click',()=>{read();alFire('iqama','المغرب',C.alIq||5)});
-if(!API){$('alIcs').style.display='inline-flex';$('alNote').textContent='يُسمع التنبيه والصفحة مفتوحة فقط. ولتنبيهك والجوال مقفل، اضغط «إضافة التنبيهات إلى تقويم الآيفون» ثم «إضافة الكل»، فتُضاف مواعيد الأذان والإقامة قبلها بخمس دقائق لسنة كاملة.'}
+if(!API){$('alIcs').style.display='inline-flex';$('alNote').textContent='يُسمع التنبيه والصفحة مفتوحة فقط. ولتنبيهك والجوال مقفل، اضغط «إضافة التنبيهات إلى تقويم الآيفون» ثم «اشتراك»، وأوقف خيار «إزالة التنبيهات» ثم «إضافة». يُحدَّث التقويم وحده كل شهر، فيبقى دائماً.'}
 /* ===== التعليمات ===== */
 const HELP_PC=`<h3>الوصول إلى البرنامج</h3><ul><li>أيقونة الهلال بجانب ساعة ويندوز. إن لم تظهر فاضغط السهم «^».</li><li>الضغط عليها يفتح الإعدادات، والزر الأيمن يفتح القائمة.</li></ul>
 <h3>طريقة العرض</h3><ul><li>خلفية لسطح المكتب: اضغط مفتاح ويندوز مع حرف D لترى الشاشة.</li><li>نافذة بملء الشاشة للتلفزيون، والخروج منها بمفتاح Esc.</li></ul>
@@ -516,5 +526,6 @@ if(location.hash==='#settings')openS();
 tick();setInterval(tick,1000);
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
