@@ -243,7 +243,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <button type="button" class="btn" id="hBtn">التعليمات</button>
 </div>
 <div class="note">التوقيتات محسوبة فلكياً؛ طابِقها مرة واحدة مع تقويم وزارة الأوقاف وعدّل الدقائق أعلاه عند الحاجة.</div>
-</form></div>
+<div class="note">إصدار الآيفون: 1.7.2 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
 
 <script>
 {
@@ -545,8 +545,19 @@ async function wake(){try{await navigator.wakeLock?.request('screen')}catch(e){}
 document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&wake());wake();
 if(location.hash==='#settings')openS();
 tick();setInterval(tick,1000);
+window.masjidIdle=()=>al.paused&&au.paused&&!document.querySelector('#set.show,#help.show');
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>
+/* التحديث التلقائي: نبحث عن إصدار جديد عند كل عودة إلى الشاشة وكل ربع ساعة، ثم نعيد فتحها حين لا يوجد صوت ولا إعدادات مفتوحة */
+if('serviceWorker' in navigator)addEventListener('load',async()=>{
+ const sw=navigator.serviceWorker;let had=!!sw.controller,ready=false;
+ sw.addEventListener('controllerchange',()=>{if(had)ready=true;had=true;apply()});
+ function apply(){if(ready&&window.masjidIdle()){ready=false;location.reload()}}
+ setInterval(apply,3000);
+ try{const reg=await sw.register('sw.js',{updateViaCache:'none'}),check=()=>reg.update().catch(()=>{});
+  check();setInterval(check,15*60e3);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});addEventListener('online',check)}catch(e){}});
+</script>
 </body>
 </html>
