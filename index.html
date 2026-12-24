@@ -14,7 +14,7 @@
 <meta property="og:description" content="مواقيت الصلاة والإقامة على الآيفون. افتح الرابط في سفاري واتبع الفيديو للتثبيت.">
 <meta property="og:image" content="https://fhd-1998.github.io/masjid-screen/icon-512.png">
 <meta property="og:url" content="https://fhd-1998.github.io/masjid-screen/">
-<style>#vid{margin:8px 0 4px;text-align:center}#vid video{height:min(56vh,560px);max-width:100%;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+<style>.shr{margin-top:16px;padding:12px;border:1px solid var(--gold);border-radius:8px;background:var(--card);text-align:center;grid-column:1/-1}.shr b{display:block;color:var(--gold);font-size:17px}.shr span{display:block;margin:4px 0 10px;font-size:15px}.shr div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.shr .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}#vid{margin:8px 0 4px;text-align:center}#vid video{height:min(56vh,560px);max-width:100%;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 #vid .vt{display:flex;gap:8px;justify-content:center;margin-bottom:10px}#vid .vt button{flex:1;max-width:190px;min-height:44px;border-radius:22px;border:1px solid var(--gold);background:var(--card);color:var(--gold);font:700 15px Tajawal,sans-serif}#vid .vt button.on{background:var(--gold);color:var(--bg)}</style>
 <title>شاشة المسجد</title>
 <meta name="claude:search" content="شاشة عرض أوقات الصلاة للمساجد تعمل على أي تلفزيون عبر المتصفح. تعرض الساعة والتاريخ الهجري وأوقات الأذان والإقامة، والعد التنازلي، وتنتقل تلقائياً إلى شاشة الإقامة ثم أذكار ما بعد الصلاة والسنن الرواتب. تصميم داكن بلون ذهبي هادئ يشبه ساعات المساجد الإلكترونية.">
@@ -174,7 +174,7 @@ body:has(#set.show) #gear,body:has(#help.show) #gear{display:none}
 #help input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{background:var(--bg)}
 </style>
-<div id="help" role="dialog" aria-label="تعليمات الاستخدام"><div class="hb"><h2>تعليمات الاستخدام</h2><div id="vid"><div class="vt"><button type="button" data-v="install">فيديو التثبيت</button><button type="button" data-v="usage">فيديو الاستخدام</button></div><video muted playsinline controls preload="metadata"></video></div><div id="htext"></div>
+<div id="help" role="dialog" aria-label="تعليمات الاستخدام"><div class="hb"><h2>تعليمات الاستخدام</h2><div id="vid"><div class="vt"><button type="button" data-v="install">فيديو التثبيت</button><button type="button" data-v="usage">فيديو الاستخدام</button></div><video muted playsinline controls preload="metadata"></video></div><div id="htext"></div><div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div>
 <div class="ft"><label><input type="checkbox" id="hHide">لا تظهر مرة أخرى</label><button type="button" class="btn p" id="hClose">إغلاق</button></div></div></div>
 <button id="gear" title="الإعدادات (مفتاح S)" aria-label="الإعدادات">⚙ الإعدادات</button>
 <div id="set"><form id="f">
@@ -250,7 +250,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <button type="button" class="btn" id="hBtn">التعليمات</button>
 </div>
 <div class="note">التوقيتات محسوبة فلكياً؛ طابِقها مرة واحدة مع تقويم وزارة الأوقاف وعدّل الدقائق أعلاه عند الحاجة.</div>
-<div class="note">إصدار الآيفون: 1.7.4 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
+<div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div><div class="note">إصدار الآيفون: 1.7.5 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
 
 <script>
 {
@@ -554,6 +554,14 @@ if(location.hash==='#settings')openS();
 tick();setInterval(tick,1000);
 window.masjidIdle=()=>al.paused&&au.paused&&!document.querySelector('#set.show,#help.show');
 }
+</script>
+<script>
+/* نشر التطبيق: قائمة المشاركة في الجوال، وإن لم تتوفر تُنسخ الرسالة */
+document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',async()=>{
+ const url='https://fhd-1998.github.io/masjid-screen/',text='شاشة المسجد: مواقيت الصلاة والإقامة على الآيفون، مجانية ودون إعلانات.\nللتثبيت: افتح الرابط في سفاري، ثم النقاط الثلاث «···»، ثم «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية».';
+ if(navigator.share){try{await navigator.share({title:'شاشة المسجد',text,url})}catch(e){}return}
+ let ok=true;try{await navigator.clipboard.writeText(text+'\n'+url)}catch(e){ok=false}
+ const t=b.textContent;b.textContent=ok?'نُسخت الرسالة':'تعذّر النسخ';setTimeout(()=>b.textContent=t,2500)}));
 </script>
 <script>
 /* الفيديو: التثبيت لمن يفتح الرابط من سفاري، والاستخدام لمن يفتح التطبيق من أيقونته */
