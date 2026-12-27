@@ -57,7 +57,7 @@ html[data-l=portrait] .qb{font-size:3.6vw;min-height:44px}
 .psrc{font-size:1.4vw;color:var(--dim);margin-top:1.2vh}
 </style>
 <div id="app">
-<header><div id="mname">مسجد الحي</div><div id="dates"><b id="hijri"></b><br><span id="greg"></span></div></header>
+<header><div id="mname">مسجد الحي</div><div id="dates"><b id="hijri"></b><br><span id="greg"></span> <span id="place"></span></div></header>
 <main>
 <section id="clockbox"><div><span id="clock" class="num">--:--</span><span id="ampm"></span></div>
 <div id="nextlbl">الصلاة القادمة: <span id="nextname"></span></div>
@@ -131,6 +131,7 @@ html[data-l=portrait] #otitle{font-size:8vw}html[data-l=portrait] #obig{font-siz
 #osub{font-size:1.8vw;color:var(--dim)}
 #over.dark{background:var(--dimbg)}#over.dark #otitle,#over.dark #obig,#over.dark #otext{color:var(--dim)}
 </style>
+<button type="button" id="toast" hidden></button>
 <div id="over"><div id="otitle"></div><div id="obig" class="num"></div><div id="otext"></div><div id="osub"></div><button type="button" id="oclose">✕ إغلاق وإيقاف الصوت</button></div>
 
 <style>
@@ -146,6 +147,7 @@ html[data-l=portrait] #clock{font-size:13vw;line-height:1.1}html[data-l=portrait
 @media (max-height:600px) and (orientation:portrait){html[data-l=portrait] #app{gap:.5vh;padding-top:.6vh;padding-bottom:44px}html[data-l=portrait] #gear{min-height:38px;bottom:3px}html[data-l=portrait] #nextlbl{margin-top:0;line-height:1.2}html[data-l=portrait] #mname{font-size:5.5vw;line-height:1.2}html[data-l=portrait] .t .a{font-size:6vw}html[data-l=portrait] .t .i{font-size:5.4vw}html[data-l=portrait] .t .n{font-size:5vw}html[data-l=portrait] #qnow{margin-top:0;min-height:0}}
 @media (max-height:740px) and (orientation:portrait){html[data-l=portrait] #panel{display:none}}
 body:has(#set.show) #gear,body:has(#help.show) #gear{display:none}
+#place{white-space:nowrap}#locBox{grid-column:1/-1}#locBox .btn{margin-top:6px}#toast{position:fixed;z-index:15;top:14px;left:14px;right:14px;margin:auto;max-width:620px;padding:14px 18px;border:0;border-radius:12px;background:var(--gold);color:var(--bg);font:700 17px/1.6 Tajawal,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}#toast[hidden]{display:none}#set :disabled{opacity:.6}
 #gear:hover,#gear:focus-visible{opacity:1;outline:2px solid var(--gold)}
 #set{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;overflow:auto;padding:24px 16px}
 #set.show{display:block}
@@ -185,14 +187,19 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <label>لون الخلفية<select id="theme"><option value="yellow">أصفر فاتح</option><option value="blue">أزرق فاتح</option><option value="green">أخضر فاتح</option><option value="dark">داكن</option></select></label>
 <label>اتجاه الشاشة<select id="layout"><option value="auto">تلقائي حسب الشاشة</option><option value="landscape">عرضي</option><option value="portrait">طولي (شاشة عمودية)</option></select></label>
 <label>إظهار الاسم<select id="showName"><option value="1">نعم</option><option value="0">لا، اعرض «مواقيت الصلاة»</option></select></label>
+<label>تحديد الموقع<select id="loc"><option value="auto">تلقائي حسب مكان الجهاز</option><option value="city">اختيار مدينة</option><option value="manual">إحداثيات يدوية</option></select></label>
+<label id="cityL">المدينة<select id="city"></select></label>
+<div id="locBox"><div id="locStat" class="note"></div><button type="button" class="btn" id="locBtn">حدّث موقعي الآن</button><button type="button" class="btn" id="locWin" style="display:none">افتح إعدادات الموقع في ويندوز</button></div>
 <label>خط العرض<input id="lat" type="number" step="0.0001"></label>
 <label>خط الطول<input id="lng" type="number" step="0.0001"></label>
-<label>فرق التوقيت (ساعات)<input id="tz" type="number" step="0.5"></label>
+<label style="display:none">فرق التوقيت (ساعات)<input id="tz" type="number" step="0.5"></label>
 <label>طريقة الحساب<select id="method">
 <option value="kw">الكويت (الفجر 18° والعشاء 17.5°)</option>
 <option value="uq">أم القرى (18.5° والعشاء بعد المغرب بـ90 دقيقة)</option>
 <option value="mwl">رابطة العالم الإسلامي (18° و17°)</option>
-<option value="eg">الهيئة المصرية (19.5° و17.5°)</option></select></label>
+<option value="eg">الهيئة المصرية (19.5° و17.5°)</option>
+<option value="qa">قطر (18° والعشاء بعد المغرب بـ90 دقيقة)</option><option value="ae">الإمارات (18.2°)</option><option value="tr">تركيا (18° و17°)</option>
+<option value="ks">18° للفجر والعشاء</option><option value="ma">المغرب (19° و17°)</option><option value="sg">ماليزيا وإندونيسيا (20° و18°)</option><option value="na">أمريكا الشمالية (15°)</option><option value="fr">فرنسا (12°)</option></select></label>
 <label>العصر<select id="asr"><option value="1">الجمهور (ظل المثل)</option><option value="2">الحنفي (ظل المثلين)</option></select></label>
 </div>
 <h3>تعديل يدوي لمطابقة تقويم الأوقاف (دقائق ±)</h3>
@@ -214,7 +221,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <label>نافذة تنبيه فوق كل النوافذ<select id="alWin"><option value="1">نعم</option><option value="0">لا</option></select></label>
 <label>مستوى صوت التنبيه<input id="alVol" type="range" min="0" max="100" step="5"></label>
 </div>
-<div class="row"><button type="button" class="btn" id="alPick">اختيار ملف الأذان</button><button type="button" class="btn" id="alDef" style="display:none">العودة إلى الأذان المحفوظ</button><button type="button" class="btn" id="alTest">تجربة تنبيه الأذان</button><button type="button" class="btn" id="alTest2">تجربة تنبيه الإقامة</button><button type="button" class="btn" id="alStopB">إيقاف الصوت</button><a class="btn" id="alIcs" href="webcal://fhd-1998.github.io/masjid-screen/mawaqit.ics" style="display:none;align-items:center;text-decoration:none">إضافة التنبيهات إلى تقويم الآيفون</a></div>
+<div class="row"><button type="button" class="btn" id="alPick">اختيار ملف الأذان</button><button type="button" class="btn" id="alDef" style="display:none">العودة إلى الأذان المحفوظ</button><button type="button" class="btn" id="alTest">تجربة تنبيه الأذان</button><button type="button" class="btn" id="alTest2">تجربة تنبيه الإقامة</button><button type="button" class="btn" id="alStopB">إيقاف الصوت</button><a class="btn" id="alIcs" href="mawaqit.ics" style="display:none;align-items:center;text-decoration:none">إضافة التنبيهات إلى تقويم الآيفون</a></div>
 <div class="note" id="alFile"></div><div class="note">تسجيل الأذان المحفوظ: أندرولر، من ويكيميديا كومنز، برخصة المشاع الإبداعي (نَسب المصنَّف والمشاركة بالمثل 4.0)، وحُوِّل إلى صيغة أخرى. <a href="https://commons.wikimedia.org/wiki/File:Azan.ogg" target="_blank" rel="noopener">المصدر</a> و<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">الرخصة</a></div><div class="note" id="alNote">يُسمع التنبيه وتظهر نافذته ما دام البرنامج يعمل والجهاز ليس في وضع السكون. اترك خانة الإقامة 0 لإلغاء تنبيهها.</div>
 <h3>الاستماع للقرآن</h3>
 <div class="g">
@@ -250,20 +257,25 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <button type="button" class="btn" id="hBtn">التعليمات</button>
 </div>
 <div class="note">التوقيتات محسوبة فلكياً؛ طابِقها مرة واحدة مع تقويم وزارة الأوقاف وعدّل الدقائق أعلاه عند الحاجة.</div>
-<div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div><div class="note">إصدار الآيفون: 1.7.7 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
+<div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div><div class="note">إصدار الآيفون: 1.8.0 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
 
+<script src="geo.js"></script>
 <script>
 {
 const NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
 const ORDER=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 const FIVE=['fajr','dhuhr','asr','maghrib','isha'];
-const METHODS={kw:[18,17.5],uq:[18.5,'90'],mwl:[18,17],eg:[19.5,17.5]};
-const DEF={v:2,layout:'auto',alSound:'partial',alIq:5,alWin:true,alVol:90,name:'مسجد الحي',showName:true,theme:'yellow',lat:29.3759,lng:47.9774,tz:3,method:'kw',asr:1,
+// الطرق: [زاوية الفجر، زاوية العشاء أو دقائق بعد المغرب، فروق الجهة الرسمية بالدقائق]
+const METHODS={kw:[18,17.5],uq:[18.5,'90'],mwl:[18,17],eg:[19.5,17.5],qa:[18,'90'],ae:[18.2,18.2,{sunrise:-3,dhuhr:3,asr:3,maghrib:3}],
+ tr:[18,17,{sunrise:-7,dhuhr:5,asr:4,maghrib:7}],ks:[18,18],ma:[19,17],sg:[20,18],na:[15,15],fr:[12,12]};
+const ramF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric'}),isRam=d=>parseInt(ramF.format(d))===9;
+const DEF={v:2,loc:'auto',city:0,cc:'KW',adjCC:'KW',place:'الكويت',layout:'auto',alSound:'partial',alIq:5,alWin:true,alVol:90,name:'مسجد الحي',showName:true,theme:'yellow',lat:29.3759,lng:47.9774,tz:3,method:'kw',asr:1,
  adj:{fajr:0,sunrise:0,dhuhr:0,asr:1,maghrib:1,isha:0},
  iq:{fajr:20,dhuhr:15,asr:20,maghrib:10,isha:10},
  adhanShow:3,prayDur:10,jumuah:45,adhkarDur:7,rot:15};
 let C=structuredClone(DEF);
-function load(){try{const s=JSON.parse(localStorage.getItem('masjidCfg')||'null');if(s){C={...DEF,...s,adj:{...DEF.adj,...s.adj},iq:{...DEF.iq,...s.iq}};if(!(s.v>=2)){C.v=2;C.layout=C.layout||'auto';C.iq={...DEF.iq};if(!+C.adj.asr)C.adj.asr=1;if(!+C.adj.maghrib)C.adj.maghrib=1;localStorage.setItem('masjidCfg',JSON.stringify(C))}}}catch(e){}}load();
+function load(){try{const s=JSON.parse(localStorage.getItem('masjidCfg')||'null');if(s){if(!s.loc)s.loc=Math.abs((s.lat??DEF.lat)-DEF.lat)<.01&&Math.abs((s.lng??DEF.lng)-DEF.lng)<.01?'auto':'manual';if(!s.cc){const g=geoPlace(s.lat??DEF.lat,s.lng??DEF.lng);s.cc=s.adjCC=g.cc;s.place=g.name}C={...DEF,...s,adj:{...DEF.adj,...s.adj},iq:{...DEF.iq,...s.iq}};if(!(s.v>=2)){C.v=2;C.layout=C.layout||'auto';C.iq={...DEF.iq};if(!+C.adj.asr)C.adj.asr=1;if(!+C.adj.maghrib)C.adj.maghrib=1;localStorage.setItem('masjidCfg',JSON.stringify(C))}}}catch(e){}}load();
+const API=window.masjid||null,isPlayer=location.hash!=='#settings'&&location.hash!=='#help';
 let shift=0; // للمعاينة فقط
 const now=()=>new Date(Date.now()+shift);
 
@@ -274,21 +286,25 @@ const sin=d=>Math.sin(rad(d)),cos=d=>Math.cos(rad(d)),tan=d=>Math.tan(rad(d));
 const asin=x=>deg(Math.asin(x)),acos=x=>deg(Math.acos(Math.max(-1,Math.min(1,x)))),atan2=(y,x)=>deg(Math.atan2(y,x)),acot=x=>deg(Math.atan(1/x));
 function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sunPos(jd){const D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*sin(g)+.020*sin(2*g),360),e=23.439-.00000036*D,RA=atan2(cos(e)*sin(L),cos(L))/15;return{decl:asin(sin(e)*sin(L)),eqt:q/15-fix(RA,24)}}
+// التعديل اليدوي يخص الدولة التي ضُبط فيها، فلا يُطبَّق عند السفر إلى غيرها
+const effAdj=()=>C.adjCC===C.cc?C.adj:{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0};
 function times(date){
  const y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate(),lat=+C.lat,lng=+C.lng,tz=+C.tz;
  const jd=julian(y,m,d)-lng/(15*24);
  const mid=t=>fix(12-sunPos(jd+t).eqt,24);
  const ang=(a,t,ccw)=>{const de=sunPos(jd+t).decl,T=acos((-sin(a)-sin(de)*sin(lat))/(cos(de)*cos(lat)))/15;return mid(t)+(ccw?-T:T)};
- const [fa,ia]=METHODS[C.method]||METHODS.kw;
+ const [fa,ia0,off0={}]=METHODS[C.method]||METHODS.kw,ia=C.method==='uq'&&isRam(date)?'120':ia0,adj=effAdj();
  let t={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18,isha:18};
  for(let i=0;i<2;i++){const h={};for(const k in t)h[k]=t[k]/24;
   const de=sunPos(jd+h.asr).decl;
   t={fajr:ang(fa,h.fajr,1),sunrise:ang(.833,h.sunrise,1),dhuhr:mid(h.dhuhr),
    asr:ang(-acot(+C.asr+tan(Math.abs(lat-de))),h.asr,0),maghrib:ang(.833,h.maghrib,0),
    isha:typeof ia==='string'?0:ang(ia,h.isha,0)}}
- if(typeof ia==='string')t.isha=t.maghrib+ +ia/60;
+ // في البلاد الشمالية قد لا يغيب الشفق صيفاً، فيُحدَّد الفجر والعشاء بنسبة من الليل
+ const night=fix(t.sunrise-t.maghrib,24),lim=(x,ref,a,c)=>{const g=a/60*night,df=c?fix(ref-x,24):fix(x-ref,24);return df>g?ref+(c?-g:g):x};
+ t.fajr=lim(t.fajr,t.sunrise,fa,1);if(typeof ia==='string')t.isha=t.maghrib+ +ia/60;else t.isha=lim(t.isha,t.maghrib,ia,0);
  const base=new Date(y,m-1,d).getTime(),out={};
- for(const k of ORDER){const hrs=t[k]+tz-lng/15;out[k]=new Date(Math.ceil((base+hrs*36e5)/6e4)*6e4+(+C.adj[k]||0)*6e4)}
+ for(const k of ORDER){const hrs=t[k]+tz-lng/15;out[k]=new Date(Math.ceil((base+hrs*36e5)/6e4)*6e4+((+adj[k]||0)+(off0[k]||0))*6e4)}
  // تصحيح فرق توقيت الجهاز عن توقيت المسجد
  const off=(-date.getTimezoneOffset()/60-tz)*36e5;for(const k of ORDER)out[k]=new Date(out[k].getTime()+off);
  return out}
@@ -364,7 +380,7 @@ function card(list,title){
 function tick(){
  const n=now(),ph=phase(n);
  $('clock').textContent=fmt(n,true);$('ampm').textContent=ap(n);
- $('hijri').textContent=hijriF.format(n);$('greg').textContent=gregF.format(n)+' م';
+ $('hijri').textContent=hijriF.format(n);$('greg').textContent=gregF.format(n)+' م';$('place').textContent='📍 '+C.place;
  document.documentElement.dataset.t=C.theme;document.documentElement.dataset.l=C.layout==='auto'?(innerHeight>innerWidth?'portrait':'landscape'):C.layout;$('mname').textContent=C.showName?C.name:'مواقيت الصلاة';
  const key=n.toDateString()+JSON.stringify(C)+(ph.nx?.k||ph.e?.k);
  if(key!==lastKey){renderTimes(ph.today,(ph.nx||ph.e).k);lastKey=key}
@@ -400,17 +416,58 @@ function tick(){
 const NUMF=['lat','lng','tz','adhanShow','prayDur','jumuah','adhkarDur','rot'];
 $('adjG').innerHTML=ORDER.map(k=>`<label>${NAMES[k]}<input id="adj_${k}" type="number" step="1"></label>`).join('');
 $('iqG').innerHTML=FIVE.map(k=>`<label>${NAMES[k]}<input id="iq_${k}" type="number" min="0"></label>`).join('');
-function fill(){$('alSound').value=C.alSound;$('alIq').value=C.alIq;$('alWin').value=C.alWin?'1':'0';$('alVol').value=C.alVol;$('name').value=C.name;$('showName').value=C.showName?'1':'0';$('theme').value=C.theme;$('layout').value=C.layout;$('method').value=C.method;$('asr').value=C.asr;NUMF.forEach(k=>$(k).value=C[k]);
- ORDER.forEach(k=>$('adj_'+k).value=C.adj[k]);FIVE.forEach(k=>$('iq_'+k).value=C.iq[k])}
-function read(){C.alSound=$('alSound').value;C.alIq=Math.max(0,+$('alIq').value||0);C.alWin=$('alWin').value==='1';C.alVol=+$('alVol').value;C.name=$('name').value||DEF.name;C.showName=$('showName').value==='1';C.theme=$('theme').value;C.layout=$('layout').value;C.v=2;C.method=$('method').value;C.asr=+$('asr').value;NUMF.forEach(k=>C[k]=+$(k).value||DEF[k]);
- ORDER.forEach(k=>C.adj[k]=+$('adj_'+k).value||0);FIVE.forEach(k=>C.iq[k]=+$('iq_'+k).value||0);
+/* ===== الموقع ===== */
+const saveC=()=>{try{localStorage.setItem('masjidCfg',JSON.stringify(C))}catch(e){}lastKey=''};
+let fillCC=C.cc;
+function setPlace(lat,lng,name){const g=geoPlace(lat,lng);C.lat=+lat.toFixed(4);C.lng=+lng.toFixed(4);C.cc=g.cc;C.place=name||g.name;C.method=g.method;C.asr=g.asr}
+$('city').innerHTML=GEO_CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+const LOC_ERR={denied:'لم يُسمح بمعرفة الموقع، فبقيت المواقيت على آخر موقع محفوظ. اسمح به من إعدادات الجهاز، أو اختر مدينتك.',off:'خدمة الموقع مغلقة في الجهاز. شغّلها، أو اختر مدينتك.',fail:'تعذّر تحديد الموقع الآن، فبقيت المواقيت على آخر موقع محفوظ.'};
+let locMsg='';
+function locUI(){const m=$('loc').value=$('loc').value||C.loc,a=m==='auto',g=geoPlace(C.lat,C.lng);fillCC=C.cc;
+ $('cityL').style.display=m==='city'?'':'none';$('locBtn').style.display=a?'':'none';['lat','lng','method','asr'].forEach(k=>$(k).disabled=m!=='manual');
+ let at='';try{const t=+localStorage.getItem('masjidLocAt');if(a&&t)at=' آخر تحديث: '+fmt(new Date(t))+' '+ap(new Date(t))+'.'}catch(e){}
+ $('locStat').textContent='المواقيت الآن حسب: '+C.place+'.'+at+(g.approx&&m!=='manual'?' طريقة الحساب هنا تقريبية، فطابقها مع التقويم المحلي.':'')+(locMsg?' '+locMsg:'')+calNote();calUI()}
+/* النتيجة: {lat,lng} أو {err} */
+function askLoc(fresh){if(API&&API.geoGet)return API.geoGet();
+ return new Promise(r=>{if(!navigator.geolocation)return r({err:'fail'});navigator.geolocation.getCurrentPosition(p=>r({lat:p.coords.latitude,lng:p.coords.longitude}),e=>r({err:e.code===1?'denied':'fail'}),{enableHighAccuracy:false,timeout:20000,maximumAge:fresh?0:6e5})})}
+let toastT=0;function toast(x){const t=$('toast');t.textContent=x;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,20000)}
+$('toast').addEventListener('click',()=>$('toast').hidden=true);
+/* تقويم الآيفون لا يتبع الموقع وحده، فننبّه إن كان الاشتراك لمدينة أخرى */
+const calNow=()=>{const g=geoPlace(C.lat,C.lng);return g.cc==='KW'?GEO_CITIES[0]:g.cal>=0?GEO_CITIES[g.cal]:null};
+function calNote(){if(API)return'';let sub='';try{sub=localStorage.getItem('masjidCal')||''}catch(e){}const c=calNow(),cur=c?calFile(c):'';
+ if(sub&&sub===cur||!sub&&C.cc==='KW')return'';
+ return c?' إن كان في جوالك تقويم تنبيهات لمدينة أخرى فاحذفه، ثم أضف تقويم '+c[0]+' من الإعدادات.':' لا يتوفر تقويم تنبيهات لهذا المكان، فاحذف التقويم السابق حتى لا يرن بمواقيت أخرى.'}
+function calUI(){const c=calNow(),a=$('alIcs');if(API)return;a.style.display=c?'inline-flex':'none';if(c){a.href='webcal://fhd-1998.github.io/masjid-screen/'+calFile(c);a.textContent='إضافة تنبيهات '+c[0]+' إلى تقويم الآيفون'}}
+$('alIcs').addEventListener('click',()=>{const c=calNow();try{if(c)localStorage.setItem('masjidCal',calFile(c))}catch(e){}});
+let locBusy=false,locLast=0;
+async function locCheck(force){if(C.loc!=='auto'||locBusy||(!force&&Date.now()-locLast<18e5))return;locBusy=true;locLast=Date.now();
+ let r;try{r=await askLoc(force)}catch(e){r={err:'fail'}}locBusy=false;if(C.loc!=='auto')return;
+ if(!r||r.err||!isFinite(r.lat)||!isFinite(r.lng)){const e=r&&r.err||'fail';locMsg=LOC_ERR[e]||LOC_ERR.fail;try{localStorage.setItem('masjidLocErr',e)}catch(x){}}
+ else{locMsg='';load();if(C.loc!=='auto')return;
+  // الحركة داخل المدينة لا تغيّر المواقيت، فلا نحدّث إلا بعد 3 كيلومترات
+  if(geoKm(C.lat,C.lng,r.lat,r.lng)>3){const was=C.cc+C.place;setPlace(r.lat,r.lng);if(was!==C.cc+C.place)toast('تحدّثت المواقيت حسب موقعك: '+C.place+'.'+calNote())}
+  try{localStorage.setItem('masjidLocAt',String(Date.now()));localStorage.removeItem('masjidLocErr')}catch(x){}
+  saveC();tick()}
+ if($('set').classList.contains('show'))fill()}
+$('loc').addEventListener('change',()=>{locUI();if($('loc').value==='auto'){C.loc='auto';locCheck(true)}});
+$('locBtn').addEventListener('click',()=>{locMsg='جارٍ تحديد الموقع…';locUI();C.loc='auto';locCheck(true)});
+if(API&&API.geoSettings){$('locWin').style.display='';$('locWin').addEventListener('click',()=>API.geoSettings())}
+
+function fill(){$('loc').value=C.loc;$('city').value=C.city;$('alSound').value=C.alSound;$('alIq').value=C.alIq;$('alWin').value=C.alWin?'1':'0';$('alVol').value=C.alVol;$('name').value=C.name;$('showName').value=C.showName?'1':'0';$('theme').value=C.theme;$('layout').value=C.layout;$('method').value=C.method;$('asr').value=C.asr;NUMF.forEach(k=>$(k).value=C[k]);
+ {const a=effAdj();ORDER.forEach(k=>$('adj_'+k).value=a[k])}locUI();FIVE.forEach(k=>$('iq_'+k).value=C.iq[k])}
+function read(){C.alSound=$('alSound').value;C.alIq=Math.max(0,+$('alIq').value||0);C.alWin=$('alWin').value==='1';C.alVol=+$('alVol').value;C.name=$('name').value||DEF.name;C.showName=$('showName').value==='1';C.theme=$('theme').value;C.layout=$('layout').value;C.v=2;
+ const lk=C.loc;C.loc=$('loc').value;NUMF.forEach(k=>{if((k==='lat'||k==='lng')&&C.loc!=='manual')return;const v=$(k).value;C[k]=v===''||isNaN(+v)?DEF[k]:+v});
+ if(C.loc==='city'){C.city=+$('city').value||0;const c=GEO_CITIES[C.city];if(lk!=='city'||C.lat!==c[2]||C.lng!==c[3])setPlace(c[2],c[3],c[0])}
+ else if(C.loc==='manual'){const g=geoPlace(C.lat,C.lng);C.cc=g.cc;C.place=g.name;C.method=$('method').value;C.asr=+$('asr').value}
+{const a=effAdj(),b={};ORDER.forEach(k=>b[k]=+$('adj_'+k).value||0);if(fillCC===C.cc&&ORDER.some(k=>b[k]!==(+a[k]||0))){C.adj=b;C.adjCC=C.cc}}
+ FIVE.forEach(k=>C.iq[k]=+$('iq_'+k).value||0);
  try{localStorage.setItem('masjidCfg',JSON.stringify(C))}catch(e){}lastKey=''}
 const openS=()=>{fill();qFill();$('set').classList.add('show')},closeS=()=>$('set').classList.remove('show');
 $('gear').addEventListener('click',openS);
 addEventListener('keydown',e=>{if(e.key==='s'||e.key==='S'||e.key==='س'){if(!$('set').classList.contains('show')){e.preventDefault();openS()}}else if(e.key==='Escape')closeS()});
 $('f').addEventListener('submit',e=>{e.preventDefault();read();closeS();if(location.hash==='#settings')window.close()});
-addEventListener('storage',e=>{if(e.key==='masjidCfg'){load();lastKey=''}});
-$('reset').addEventListener('click',()=>{C=structuredClone(DEF);fill();read()});
+addEventListener('storage',e=>{if(e.key==='masjidCfg'){load();lastKey='';if($('set').classList.contains('show')&&C.loc==='auto'&&$('loc').value==='auto'){$('lat').value=C.lat;$('lng').value=C.lng;$('method').value=C.method;$('asr').value=C.asr;locUI()}}});
+$('reset').addEventListener('click',()=>{C=structuredClone(DEF);fill();read();locCheck(true)});
 $('fs').addEventListener('click',()=>{document.documentElement.requestFullscreen?.().catch(()=>{})});
 document.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>{read();shift=0;const j=b.dataset.j,n=now(),ph=phase(n),t=n.getTime();
  if(j==='0'){shift=0}
@@ -425,7 +482,6 @@ const QDEF={on:false,r:FB,s:2,vol:70,stop:5,end:'repeat',net:true,mode:'quran',r
 let Q={...QDEF};
 const qLoad=()=>{try{Q={...QDEF,...JSON.parse(localStorage.getItem('masjidQuran')||'{}')}}catch(e){}if(!RECITERS.some(r=>r[0]===Q.r))Q.r=FB};qLoad();
 const qSave=()=>{try{localStorage.setItem('masjidQuran',JSON.stringify(Q))}catch(e){}};
-const API=window.masjid||null,isPlayer=location.hash!=='#settings'&&location.hash!=='#help';
 let LIB={files:{},downloading:[]},DL={};
 const sname=s=>'سورة '+SURAHS[s-1],pad=s=>String(s).padStart(3,'0');
 const local=(r,s)=>LIB.files[r]?.[s]?.url||null;
@@ -529,15 +585,16 @@ if(!API)$('alPick').style.display='none';
 $('oclose').addEventListener('click',()=>{alStopNow();const n=now(),ph=phase(n);if(ph.e)overDismiss=n.toDateString()+ph.e.k;$('over').className=''});
 $('alTest').addEventListener('click',()=>{read();alFire('adhan','المغرب')});
 $('alTest2').addEventListener('click',()=>{read();alFire('iqama','المغرب',C.alIq||5)});
-if(!API){$('alIcs').style.display='inline-flex';$('alNote').textContent='يُسمع التنبيه والصفحة مفتوحة فقط. ولتنبيهك والجوال مقفل، اضغط «إضافة التنبيهات إلى تقويم الآيفون» ثم «اشتراك»، وأوقف خيار «إزالة التنبيهات» ثم «إضافة». يُحدَّث التقويم وحده كل شهر، فيبقى دائماً.'}
+if(!API){$('alNote').textContent='يُسمع التنبيه والصفحة مفتوحة فقط. ولتنبيهك والجوال مقفل، اضغط زر إضافة التنبيهات إلى تقويم الآيفون، ثم «اشتراك»، وأوقف خيار «إزالة التنبيهات» ثم «إضافة». يتجدد التقويم وحده كل شهر، وهو خاص بالمدينة المكتوبة على الزر ولا يتغير بالسفر.'}
 /* ===== التعليمات ===== */
 const HELP_PC=`<h3>الوصول إلى البرنامج</h3><ul><li>أيقونة الهلال بجانب ساعة ويندوز. إن لم تظهر فاضغط السهم «^».</li><li>الضغط عليها يفتح الإعدادات، والزر الأيمن يفتح القائمة.</li></ul>
 <h3>طريقة العرض</h3><ul><li>خلفية لسطح المكتب: اضغط مفتاح ويندوز مع حرف D لترى الشاشة.</li><li>نافذة بملء الشاشة للتلفزيون، والخروج منها بمفتاح Esc.</li></ul>
+<h3>الموقع</h3><ul><li>تتغير المواقيت وحدها حسب مكان اللابتوب، إن كانت خدمة الموقع مفعّلة في ويندوز. ويمكنك اختيار مدينة من الإعدادات.</li></ul>
 <h3>التنبيهات</h3><ul><li>نافذة صغيرة فوق كل النوافذ عند الأذان، وقبل الإقامة بخمس دقائق.</li><li>صوت الأذان جزئي أو كامل أو بدون صوت.</li><li>«اختيار ملف الأذان» لصوت المؤذن الذي تحبه.</li></ul>
 <h3>التلاوة</h3><ul><li>فعّلها من قسم «الاستماع للقرآن»، واختر القارئ والسورة.</li><li>تتوقف قبل الأذان وتعود بعد الصلاة.</li></ul>
 <div class="warn">تنبيه: لا يعمل التنبيه والجهاز في وضع السكون.</div>`;
 const HELP_IOS=`<h3>التثبيت أول مرة</h3><ul><li>افتح الرابط من سفاري، ثم النقاط الثلاث «···»، ثم «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية».</li></ul>
-<h3>الاستخدام</h3><ul><li>الإعدادات من زر «الإعدادات» أسفل الشاشة.</li><li>للتلاوة: فعّلها، ثم المس زر «اضغط لتشغيل التلاوة».</li><li>لتبقى الشاشة مضاءة: القفل التلقائي على «أبداً».</li></ul>
+<h3>الاستخدام</h3><ul><li>الإعدادات من زر «الإعدادات» أسفل الشاشة.</li><li>للتلاوة: فعّلها، ثم المس زر «اضغط لتشغيل التلاوة».</li><li>تتغير المواقيت حسب موقعك إذا سمحت للتطبيق بمعرفته. ويمكنك اختيار مدينة من الإعدادات.</li><li>لتبقى الشاشة مضاءة: القفل التلقائي على «أبداً».</li></ul>
 <h3>تنبيهات والجوال مقفل</h3><ul><li>من الإعدادات: «إضافة التنبيهات إلى تقويم الآيفون»، ثم «اشتراك».</li><li>أوقف «إزالة التنبيهات»، ثم «إضافة».</li></ul>`;
 $('htext').innerHTML=API?HELP_PC:HELP_IOS;
 const helpHidden=()=>{try{return localStorage.getItem('masjidHelpHide')==='1'}catch(e){return false}};
@@ -551,6 +608,9 @@ else if(!API&&isPlayer&&!helpHidden())showHelp();
 async function wake(){try{await navigator.wakeLock?.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&wake());wake();
 if(location.hash==='#settings')openS();
+/* الموقع: عند الفتح، وكل نصف ساعة، وعند العودة إلى الشاشة. في المتصفح ننتظر إغلاق التعليمات حتى لا يختلط طلب الإذن بها */
+const locAuto=()=>{if(isPlayer&&!$('help').classList.contains('show')&&!$('set').classList.contains('show')&&document.visibilityState==='visible')locCheck()};
+setTimeout(locAuto,2500);setInterval(locAuto,60e3);document.addEventListener('visibilitychange',locAuto);$('hClose').addEventListener('click',()=>setTimeout(locAuto,300));
 tick();setInterval(tick,1000);
 window.masjidIdle=()=>al.paused&&au.paused&&!document.querySelector('#set.show,#help.show');
 }
