@@ -14,7 +14,7 @@
 <meta property="og:description" content="مواقيت الصلاة والإقامة على الآيفون. افتح الرابط في سفاري واتبع الفيديو للتثبيت.">
 <meta property="og:image" content="https://fhd-1998.github.io/masjid-screen/icon-512.png">
 <meta property="og:url" content="https://fhd-1998.github.io/masjid-screen/">
-<style>#inst{display:none;position:fixed;z-index:5;bottom:6px;right:12px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--gold);color:var(--bg);font:700 16px Tajawal,sans-serif}html.web[data-l=portrait] #inst{display:block}html.web[data-l=portrait] #gear{left:12px;transform:none}body:has(#set.show) #inst,body:has(#help.show) #inst{display:none!important}#stat{display:none;margin:6px 0 14px;padding:12px;border:2px solid var(--gold);border-radius:8px;background:var(--card)}html.web #stat{display:block}#stat b{display:block;text-align:center;font-size:18px;color:var(--gold)}#stat ol{margin:8px 0;padding-inline-start:26px}#stat li{margin:4px 0}#okmsg{position:fixed;z-index:40;top:14px;left:14px;right:14px;padding:16px;border:0;border-radius:12px;background:#2F6B45;color:#fff;font:700 18px/1.5 Tajawal,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}#nosaf{display:none;margin:12px 0 0;padding:10px 12px;border:2px solid var(--gold);border-radius:8px;background:var(--card);text-align:center}html.web #nosaf{display:block}#nosaf .btn{min-height:44px;margin-top:8px}@media (max-height:600px){#inst{min-height:38px;bottom:3px}}.shr{margin-top:16px;padding:12px;border:1px solid var(--gold);border-radius:8px;background:var(--card);text-align:center;grid-column:1/-1}.shr b{display:block;color:var(--gold);font-size:17px}.shr span{display:block;margin:4px 0 10px;font-size:15px}.shr div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.shr .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}#vid{margin:8px 0 4px;text-align:center}#vid video{height:min(56vh,560px);max-width:100%;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+<style>#inst{display:none;position:fixed;z-index:5;bottom:6px;right:12px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--gold);color:var(--bg);font:700 16px Tajawal,sans-serif}html.web[data-l=portrait] #inst{display:block}html.web[data-l=portrait] #gear{left:12px;transform:none}body:has(#set.show) #inst,body:has(#help.show) #inst{display:none!important}#stat{display:none;margin:6px 0 14px;padding:12px;border:2px solid var(--gold);border-radius:8px;background:var(--card)}html.web #stat{display:block}#stat b{display:block;text-align:center;font-size:18px;color:var(--gold)}#stat ol{margin:8px 0;padding-inline-start:26px}#stat li{margin:4px 0}#okmsg{position:fixed;z-index:40;bottom:14px;left:14px;right:14px;padding:16px;border:0;border-radius:12px;background:#2F6B45;color:#fff;font:700 18px/1.5 Tajawal,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}#nosaf{display:none;margin:12px 0 0;padding:10px 12px;border:2px solid var(--gold);border-radius:8px;background:var(--card);text-align:center}html.web #nosaf{display:block}#nosaf .btn{min-height:44px;margin-top:8px}@media (max-height:600px){#inst{min-height:38px;bottom:3px}}.shr{margin-top:16px;padding:12px;border:1px solid var(--gold);border-radius:8px;background:var(--card);text-align:center;grid-column:1/-1}.shr b{display:block;color:var(--gold);font-size:17px}.shr span{display:block;margin:4px 0 10px;font-size:15px}.shr div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.shr .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}#vid{margin:8px 0 4px;text-align:center}#vid video{height:min(56vh,560px);max-width:100%;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 #vid .vt{display:flex;gap:8px;justify-content:center;margin-bottom:10px}#vid .vt button{flex:1;max-width:190px;min-height:44px;border-radius:22px;border:1px solid var(--gold);background:var(--card);color:var(--gold);font:700 15px Tajawal,sans-serif}#vid .vt button.on{background:var(--gold);color:var(--bg)}</style>
 <title>شاشة المسجد</title>
 <meta name="claude:search" content="شاشة عرض أوقات الصلاة للمساجد تعمل على أي تلفزيون عبر المتصفح. تعرض الساعة والتاريخ الهجري وأوقات الأذان والإقامة، والعد التنازلي، وتنتقل تلقائياً إلى شاشة الإقامة ثم أذكار ما بعد الصلاة والسنن الرواتب. تصميم داكن بلون ذهبي هادئ يشبه ساعات المساجد الإلكترونية.">
@@ -132,6 +132,7 @@ html[data-l=portrait] #otitle{font-size:8vw}html[data-l=portrait] #obig{font-siz
 #over.dark{background:var(--dimbg)}#over.dark #otitle,#over.dark #obig,#over.dark #otext{color:var(--dim)}
 </style>
 <button type="button" id="toast" hidden></button>
+<button type="button" id="hideS" hidden>✕ إخفاء الشاشة</button>
 <div id="over"><div id="otitle"></div><div id="obig" class="num"></div><div id="otext"></div><div id="osub"></div><button type="button" id="oclose">✕ إغلاق وإيقاف الصوت</button></div>
 
 <style>
@@ -148,6 +149,8 @@ html[data-l=portrait] #clock{font-size:13vw;line-height:1.1}html[data-l=portrait
 @media (max-height:740px) and (orientation:portrait){html[data-l=portrait] #panel{display:none}}
 body:has(#set.show) #gear,body:has(#help.show) #gear{display:none}
 #place{white-space:nowrap}#locBox{grid-column:1/-1}#locBox .btn{margin-top:6px}#toast{position:fixed;z-index:15;top:14px;left:14px;right:14px;margin:auto;max-width:620px;padding:14px 18px;border:0;border-radius:12px;background:var(--gold);color:var(--bg);font:700 17px/1.6 Tajawal,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}#toast[hidden]{display:none}#set :disabled{opacity:.6}
+html[data-l=portrait] #hideS{top:auto;bottom:58px}#hideS{position:fixed;z-index:12;top:calc(1.6vh + 52px);left:50%;transform:translateX(-50%);min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--gold);color:var(--bg);font:700 16px Tajawal,sans-serif;cursor:pointer;opacity:0;transition:opacity .3s}#hideS[hidden]{display:none}html.mv #hideS,#hideS:focus-visible{opacity:1}
+#hcount{position:sticky;top:8px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:4px 14px 4px 4px;border-radius:26px;background:var(--gold);color:var(--bg);font-weight:700}#hcount[hidden]{display:none}#hcount b{display:inline-block;min-width:1.4em;text-align:center;font-size:20px}#hstay{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font:700 20px Arial,sans-serif;cursor:pointer}
 #gear:hover,#gear:focus-visible{opacity:1;outline:2px solid var(--gold)}
 #set{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;overflow:auto;padding:24px 16px}
 #set.show{display:block}
@@ -176,7 +179,7 @@ body:has(#set.show) #gear,body:has(#help.show) #gear{display:none}
 #help input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{background:var(--bg)}
 </style>
-<div id="help" role="dialog" aria-label="تعليمات الاستخدام"><div class="hb"><h2>تعليمات الاستخدام</h2><div id="stat"><b>أنت الآن في المتصفح، لا في التطبيق المثبّت</b>الآيفون لا يسمح بالتثبيت بضغطة من الصفحة. نفّذ هذه الخطوات بنفسك في سفاري:<ol><li>النقاط الثلاث «···» أسفل الشاشة.</li><li>«مشاركة».</li><li>«إضافة إلى الشاشة الرئيسية».</li><li>«إضافة».</li></ol>بعدها تظهر أيقونة «شاشة المسجد» بين تطبيقاتك. افتحها فتظهر لك رسالة «تم التثبيت بنجاح».</div><div id="vid"><div class="vt"><button type="button" data-v="install">فيديو التثبيت</button><button type="button" data-v="usage">فيديو الاستخدام</button></div><video muted playsinline controls preload="metadata"></video></div><div id="nosaf"><b>لم تجد النقاط الثلاث «···»؟</b><br>الرابط مفتوح داخل تطبيق آخر. اضغط أيقونة البوصلة، أو انسخ الرابط والصقه في سفاري.<br><button type="button" class="btn" id="cplink">انسخ الرابط</button></div><div id="htext"></div><div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div>
+<div id="help" role="dialog" aria-label="تعليمات الاستخدام"><div class="hb"><div id="hcount" hidden><span>تُغلق التعليمات بعد <b id="hsec" class="num">10</b> ثوانٍ</span><button type="button" id="hstay" aria-label="إيقاف العدّاد وإبقاء التعليمات">✕</button></div><h2>تعليمات الاستخدام</h2><div id="stat"><b>أنت الآن في المتصفح، لا في التطبيق المثبّت</b>الآيفون لا يسمح بالتثبيت بضغطة من الصفحة. نفّذ هذه الخطوات بنفسك في سفاري:<ol><li>النقاط الثلاث «···» أسفل الشاشة.</li><li>«مشاركة».</li><li>«إضافة إلى الشاشة الرئيسية».</li><li>«إضافة».</li></ol>بعدها تظهر أيقونة «شاشة المسجد» بين تطبيقاتك. افتحها فتظهر لك رسالة «تم التثبيت بنجاح».</div><div id="vid"><div class="vt"><button type="button" data-v="install">فيديو التثبيت</button><button type="button" data-v="usage">فيديو الاستخدام</button></div><video muted playsinline controls preload="metadata"></video></div><div id="nosaf"><b>لم تجد النقاط الثلاث «···»؟</b><br>الرابط مفتوح داخل تطبيق آخر. اضغط أيقونة البوصلة، أو انسخ الرابط والصقه في سفاري.<br><button type="button" class="btn" id="cplink">انسخ الرابط</button></div><div id="htext"></div><div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div>
 <div class="ft"><label><input type="checkbox" id="hHide">لا تظهر مرة أخرى</label><button type="button" class="btn p" id="hClose">إغلاق</button></div></div></div>
 <button id="gear" title="الإعدادات (مفتاح S)" aria-label="الإعدادات">⚙ الإعدادات</button>
 <div id="set"><form id="f">
@@ -257,7 +260,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <button type="button" class="btn" id="hBtn">التعليمات</button>
 </div>
 <div class="note">التوقيتات محسوبة فلكياً؛ طابِقها مرة واحدة مع تقويم وزارة الأوقاف وعدّل الدقائق أعلاه عند الحاجة.</div>
-<div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div><div class="note">إصدار الآيفون: 1.8.0 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
+<div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div><div class="note">إصدار الآيفون: 1.8.1 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
 
 <script src="geo.js"></script>
 <script>
@@ -587,8 +590,8 @@ $('alTest').addEventListener('click',()=>{read();alFire('adhan','المغرب')}
 $('alTest2').addEventListener('click',()=>{read();alFire('iqama','المغرب',C.alIq||5)});
 if(!API){$('alNote').textContent='يُسمع التنبيه والصفحة مفتوحة فقط. ولتنبيهك والجوال مقفل، اضغط زر إضافة التنبيهات إلى تقويم الآيفون، ثم «اشتراك»، وأوقف خيار «إزالة التنبيهات» ثم «إضافة». يتجدد التقويم وحده كل شهر، وهو خاص بالمدينة المكتوبة على الزر ولا يتغير بالسفر.'}
 /* ===== التعليمات ===== */
-const HELP_PC=`<h3>الوصول إلى البرنامج</h3><ul><li>أيقونة الهلال بجانب ساعة ويندوز. إن لم تظهر فاضغط السهم «^».</li><li>الضغط عليها يفتح الإعدادات، والزر الأيمن يفتح القائمة.</li></ul>
-<h3>طريقة العرض</h3><ul><li>خلفية لسطح المكتب: اضغط مفتاح ويندوز مع حرف D لترى الشاشة.</li><li>نافذة بملء الشاشة للتلفزيون، والخروج منها بمفتاح Esc.</li></ul>
+const HELP_PC=`<h3>الوصول إلى البرنامج</h3><ul><li>أيقونة الهلال بجانب ساعة ويندوز. إن لم تظهر فاضغط السهم «^».</li><li>الضغط عليها يُظهر الشاشة فوق النوافذ، والزر الأيمن يفتح القائمة وفيها الإعدادات.</li></ul>
+<h3>طريقة العرض</h3><ul><li>خلفية لسطح المكتب: اضغط مفتاح ويندوز مع حرف D لترى الشاشة.</li><li>لإظهارها فوق النوافذ: اضغط أيقونة الهلال أو اختصار سطح المكتب. ولإخفائها: مفتاح Esc أو زر «إخفاء الشاشة».</li><li>نافذة دائمة للتلفزيون: من قائمة الهلال، مع بقاء الشريط السفلي.</li></ul>
 <h3>الموقع</h3><ul><li>تتغير المواقيت وحدها حسب مكان اللابتوب، إن كانت خدمة الموقع مفعّلة في ويندوز. ويمكنك اختيار مدينة من الإعدادات.</li></ul>
 <h3>التنبيهات</h3><ul><li>نافذة صغيرة فوق كل النوافذ عند الأذان، وقبل الإقامة بخمس دقائق.</li><li>صوت الأذان جزئي أو كامل أو بدون صوت.</li><li>«اختيار ملف الأذان» لصوت المؤذن الذي تحبه.</li></ul>
 <h3>التلاوة</h3><ul><li>فعّلها من قسم «الاستماع للقرآن»، واختر القارئ والسورة.</li><li>تتوقف قبل الأذان وتعود بعد الصلاة.</li></ul>
@@ -599,11 +602,16 @@ const HELP_IOS=`<h3>التثبيت أول مرة</h3><ul><li>افتح الراب
 $('htext').innerHTML=API?HELP_PC:HELP_IOS;
 const helpHidden=()=>{try{return localStorage.getItem('masjidHelpHide')==='1'}catch(e){return false}};
 function showHelp(){$('hHide').checked=helpHidden();$('help').classList.add('show')}
-$('hClose').addEventListener('click',()=>{const h=$('hHide').checked;try{localStorage.setItem('masjidHelpHide',h?'1':'0')}catch(e){}
+/* عند الفتح التلقائي تُغلق التعليمات بعد 10 ثوانٍ، وعلامة ✕ توقف العدّاد فتبقى اللوحة */
+let hT=null;const hStop=()=>{clearInterval(hT);hT=null;$('hcount').hidden=true};
+function helpTimer(){hStop();let n=10;$('hsec').textContent=n;$('hcount').hidden=false;
+ hT=setInterval(()=>{if(document.visibilityState!=='visible')return;if(--n<=0){hStop();$('hClose').click()}else $('hsec').textContent=n},1000)}
+$('hstay').addEventListener('click',hStop);
+$('hClose').addEventListener('click',()=>{hStop();const h=$('hHide').checked;try{localStorage.setItem('masjidHelpHide',h?'1':'0')}catch(e){}
  if(API&&API.helpHide)API.helpHide(h);$('help').classList.remove('show');if(location.hash==='#help')window.close()});
 $('hBtn').addEventListener('click',()=>{if(API&&API.helpOpen)API.helpOpen();else{closeS();showHelp()}});
-if(location.hash==='#help'){document.documentElement.classList.add('helpOnly');showHelp()}
-else if(!API&&isPlayer&&!helpHidden())showHelp();
+if(location.hash==='#help'){document.documentElement.classList.add('helpOnly');showHelp();if(new URLSearchParams(location.search).has('auto'))helpTimer()}
+else if(!API&&isPlayer&&!helpHidden()){showHelp();helpTimer()}
 /* إبقاء الشاشة مضاءة إن سمح المتصفح */
 async function wake(){try{await navigator.wakeLock?.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&wake());wake();
@@ -611,6 +619,9 @@ if(location.hash==='#settings')openS();
 /* الموقع: عند الفتح، وكل نصف ساعة، وعند العودة إلى الشاشة. في المتصفح ننتظر إغلاق التعليمات حتى لا يختلط طلب الإذن بها */
 const locAuto=()=>{if(isPlayer&&!$('help').classList.contains('show')&&!$('set').classList.contains('show')&&document.visibilityState==='visible')locCheck()};
 setTimeout(locAuto,2500);setInterval(locAuto,60e3);document.addEventListener('visibilitychange',locAuto);$('hClose').addEventListener('click',()=>setTimeout(locAuto,300));
+/* عند إظهار الشاشة كنافذة: زر الإخفاء يظهر مع حركة الفأرة ثم يختفي */
+if(API&&isPlayer&&new URLSearchParams(location.search).has('win')){let m=0;$('hideS').hidden=false;$('hideS').addEventListener('click',()=>API.screenHide());
+ const mv=()=>{document.documentElement.classList.add('mv');clearTimeout(m);m=setTimeout(()=>document.documentElement.classList.remove('mv'),5000)};addEventListener('mousemove',mv);mv()}
 tick();setInterval(tick,1000);
 window.masjidIdle=()=>al.paused&&au.paused&&!document.querySelector('#set.show,#help.show');
 }
@@ -635,7 +646,7 @@ document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',
   b.textContent=ok?'نُسخ الرابط، افتح سفاري والصقه':'تعذّر النسخ، اكتب الرابط في سفاري: fhd-1998.github.io/masjid-screen'});
  const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;document.documentElement.classList.toggle('web',!app);
  if(app){let seen=true;try{seen=localStorage.getItem('masjidInst')==='1';localStorage.setItem('masjidInst','1')}catch(x){}
-  if(!seen){document.body.insertAdjacentHTML('beforeend','<button type="button" id="okmsg">✓ تم التثبيت بنجاح<br><small>افتح الشاشة دائماً من هذه الأيقونة. المس الرسالة لإخفائها.</small></button>');document.getElementById('okmsg').addEventListener('click',e=>e.currentTarget.remove())}}
+  if(!seen){document.body.insertAdjacentHTML('beforeend','<button type="button" id="okmsg">✓ تم التثبيت بنجاح<br><small>افتح الشاشة دائماً من هذه الأيقونة. المس الرسالة لإخفائها.</small></button>');document.getElementById('okmsg').addEventListener('click',e=>e.currentTarget.remove());setTimeout(()=>document.getElementById('okmsg')?.remove(),10000)}}
  const start=()=>shown()?pick(app?'usage':'install'):v.pause();
  let was=shown();new MutationObserver(()=>{if(shown()!==was){was=shown();start()}}).observe(help,{attributes:true,attributeFilter:['class']});if(was)start()}
 </script>
