@@ -235,7 +235,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <label>الإيقاف قبل الأذان (دقائق)<input id="q_stop" type="number" min="0" max="60"></label>
 <label>قارئ الرقية الشرعية<select id="q_rr"><option value="Ghamadi_40kbps">سعد الغامدي</option><option value="Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net">أحمد العجمي</option></select></label>
 <label id="q_autoL">تشغيل البقرة تلقائياً عند فتح البرنامج<select id="q_auto"><option value="0">لا</option><option value="1">نعم</option></select></label>
-<label>بعد انتهاء السورة<select id="q_end"><option value="repeat">إعادتها من البداية</option><option value="next">السورة التالية المحفوظة</option></select></label>
+<label>بعد انتهاء السورة<select id="q_end"><option value="stop">إيقاف التلاوة</option><option value="next">المتابعة إلى السورة التالية</option><option value="repeat">إعادتها من البداية</option></select></label>
 <label>إن لم تكن محفوظة في الجهاز<select id="q_net"><option value="1">من الإنترنت</option><option value="0">البقرة المحفوظة</option></select></label>
 </div>
 <div class="row">
@@ -245,7 +245,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 </div>
 <div class="note" id="q_stat"></div>
 <div class="note" id="q_saved"></div>
-<div class="note">تتوقف التلاوة تلقائياً قبل الأذان، ولا تعمل أثناء الأذان والإقامة والصلاة والأذكار، ثم تعود من حيث توقفت. على الآيفون تعمل التلاوة من الإنترنت، وتحتاج لمسة واحدة على زر «اضغط لتشغيل التلاوة» بعد فتح الشاشة.</div>
+<div class="note">تتوقف التلاوة تلقائياً قبل الأذان، ولا تعمل أثناء الأذان والإقامة والصلاة والأذكار، ثم تعود من حيث توقفت. ولا تُعاد السورة بعد انتهائها إلا إذا اخترت «إعادتها من البداية». على الآيفون تعمل التلاوة من الإنترنت، وتحتاج لمسة واحدة على زر «اضغط لتشغيل التلاوة» بعد فتح الشاشة.</div>
 <h3>معاينة الحالات</h3>
 <div class="row">
 <button type="button" class="btn" data-j="-15">قبل الأذان بـ15 ثانية</button>
@@ -260,7 +260,7 @@ html.helpOnly #app,html.helpOnly #gear{display:none}html.helpOnly #help{backgrou
 <button type="button" class="btn" id="hBtn">التعليمات</button>
 </div>
 <div class="note">التوقيتات محسوبة فلكياً؛ طابِقها مرة واحدة مع تقويم وزارة الأوقاف وعدّل الدقائق أعلاه عند الحاجة.</div>
-<div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div><div class="note">إصدار الآيفون: 1.8.1 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
+<div class="shr"><b>ساهم في نشر التطبيق</b><span>أرسله إلى أهلك وجيرانك ومسجدك، فالدال على الخير كفاعله.</span><div><button type="button" class="btn" data-share>انشر التطبيق</button></div></div><div class="note">إصدار الآيفون: 1.8.4 — يتحدّث وحده عند توفر الإنترنت.</div></form></div>
 
 <script src="geo.js"></script>
 <script>
@@ -481,9 +481,10 @@ document.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>
 const SURAHS='الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس'.split(' ').map(x=>x.replace('_',' '));
 const RECITERS=[['sa3d_al-ghaamidi/complete','سعد الغامدي'],['nasser_bin_ali_alqatami','ناصر القطامي'],['muhammad_siddeeq_al-minshaawee','محمد صديق المنشاوي'],['mostafa_ismaeel','مصطفى إسماعيل'],['abdul_basit_murattal','عبدالباسط عبدالصمد']];
 const RN=Object.fromEntries(RECITERS),BASE='https://download.quranicaudio.com/quran/',FB='nasser_bin_ali_alqatami';
-const QDEF={on:false,r:FB,s:2,vol:70,stop:5,end:'repeat',net:true,mode:'quran',rr:'Ghamadi_40kbps',auto:false};
+const QDEF={on:false,r:FB,s:2,vol:70,stop:5,end:'stop',net:true,mode:'quran',rr:'Ghamadi_40kbps',auto:false};
 let Q={...QDEF};
-const qLoad=()=>{try{Q={...QDEF,...JSON.parse(localStorage.getItem('masjidQuran')||'{}')}}catch(e){}if(!RECITERS.some(r=>r[0]===Q.r))Q.r=FB};qLoad();
+/* v:2 — الإعادة صارت بطلب المستخدم. الإعداد القديم «إعادتها» كان افتراضياً لا اختياراً، فيُحوَّل مرة واحدة إلى الإيقاف */
+const qLoad=()=>{try{const o=JSON.parse(localStorage.getItem('masjidQuran')||'{}');if(!o.v&&o.end==='repeat')o.end='stop';Q={...QDEF,...o,v:2}}catch(e){}if(!RECITERS.some(r=>r[0]===Q.r))Q.r=FB};qLoad();
 const qSave=()=>{try{localStorage.setItem('masjidQuran',JSON.stringify(Q))}catch(e){}};
 let LIB={files:{},downloading:[]},DL={};
 const sname=s=>'سورة '+SURAHS[s-1],pad=s=>String(s).padStart(3,'0');
@@ -516,13 +517,13 @@ const RQ=[];RQ_SEG.forEach(([su,a,b])=>{for(let i=a;i<=b;i++)RQ.push([su,i])});
 const RQN={'Ghamadi_40kbps':'سعد الغامدي','Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net':'أحمد العجمي'};
 const rqUrl=i=>{const [su,a]=RQ[i];return 'https://everyayah.com/data/'+Q.rr+'/'+pad(su)+pad(a)+'.mp3'};
 let rqI=0;try{rqI=+localStorage.getItem('masjidRuqyahPos')||0}catch(e){}
-function qSet(on,mode){Q.on=on;if(mode)Q.mode=mode;qSave();try{qFill()}catch(e){}if(isPlayer)qTick(true)}
+function qSet(on,mode){adv=false;endAt=0;Q.on=on;if(mode)Q.mode=mode;qSave();try{qFill()}catch(e){}if(isPlayer)qTick(true)}
 $('qbQ').addEventListener('click',()=>qSet(true,'quran'));
 $('qbR').addEventListener('click',()=>qSet(true,'ruqyah'));
 $('qbS').addEventListener('click',()=>{qSet(false);au.pause()});
 if(API&&API.onCmd)API.onCmd(c=>{if(c==='quran')qSet(true,'quran');else if(c==='ruqyah')qSet(true,'ruqyah');else if(c==='stop'){qSet(false);au.pause()}else if(c==='stopAdhan')alStopNow()});
 /* المشغّل: يعمل في شاشة العرض فقط */
-const au=new Audio();au.preload='auto';let cur=null,pend=null,fail=0;
+const au=new Audio();au.preload='auto';let cur=null,pend=null,fail=0,adv=false,endMsg='',endAt=0; // adv: انتقلنا وحدنا إلى سورة تالية، فلا نعود إلى البقرة إن تعذّرت
 function tryPlay(){au.play().then(()=>{$('qtap').hidden=true}).catch(e=>{if(e&&e.name==='NotAllowedError')$('qtap').hidden=false})}
 $('qtap').addEventListener('click',tryPlay);
 const posKey=(r,s)=>'masjidQuranPos:'+r+':'+s;
@@ -531,9 +532,12 @@ function qStart(c,want){c.want=want||(cur&&cur.want);cur=c;au.src=c.url;const p=
 au.addEventListener('loadedmetadata',()=>{if(pend&&pend<au.duration-3)au.currentTime=pend;pend=0});
 au.addEventListener('playing',()=>{fail=0});
 au.addEventListener('ended',()=>{if(!cur)return;if(cur.rq){rqI=(rqI+1)%RQ.length;try{localStorage.setItem('masjidRuqyahPos',String(rqI))}catch(e){}cur=null;qTick(true);return}localStorage.removeItem(posKey(cur.r,cur.s));
- if(Q.end==='next'){const ss=Object.keys(LIB.files[Q.r]||{}).map(Number).sort((a,b)=>a-b),nx=ss.find(x=>x>Q.s)||ss[0];if(nx&&nx!==Q.s){Q.s=nx;qSave()}}
- cur=null;qTick(true)});
-au.addEventListener('error',()=>{if(!cur)return;fail++;if(cur.rq){cur={...cur,dead:true};return}const f=local(FB,2);
+ const done=cur.s;cur=null;
+ if(Q.end!=='repeat'){const nx=Q.end==='next'?(Q.net||!API?(done<114?done+1:0):Object.keys(LIB.files[Q.r]||{}).map(Number).sort((a,b)=>a-b).find(x=>x>done)||0):0;
+  if(nx){Q.s=nx;adv=true;qSave()}else{Q.on=false;endMsg='انتهت '+sname(done);endAt=Date.now()+6e4;qSave()}
+  try{qFill()}catch(e){}}
+ qTick(true)});
+au.addEventListener('error',()=>{if(!cur)return;fail++;if(cur.rq){cur={...cur,dead:true};return}const f=adv?null:local(FB,2);
  if(cur.net&&f&&fail<3){qStart({r:FB,s:2,url:f})}else{cur={...cur,dead:true};au.removeAttribute('src')}});
 let qLast=0;
 function qTick(force){
@@ -546,7 +550,7 @@ function qTick(force){
   else if(!cur.dead&&au.paused&&!au.ended&&$('qtap').hidden)tryPlay()}
  else{if(!au.paused)au.pause();$('qtap').hidden=true}
  const playing=!au.paused&&cur&&!cur.dead;
- $('qnow').textContent=playing?(cur.rq?'🔊 الرقية الشرعية — الشيخ '+RQN[Q.rr]:'🔊 تلاوة '+sname(cur.s)+' — الشيخ '+RN[cur.r]):'';
+ $('qnow').textContent=playing?(cur.rq?'🔊 الرقية الشرعية — الشيخ '+RQN[Q.rr]:'🔊 تلاوة '+sname(cur.s)+' — الشيخ '+RN[cur.r]):Date.now()<endAt?endMsg:'';
  $('qbQ').classList.toggle('on',Q.on&&Q.mode!=='ruqyah');$('qbR').classList.toggle('on',Q.on&&Q.mode==='ruqyah');
  if(t-qLast>5000){qLast=t;try{if(playing&&!cur.rq)localStorage.setItem(posKey(cur.r,cur.s),String(Math.floor(au.currentTime)));
   localStorage.setItem('masjidQuranNow',JSON.stringify({at:Date.now(),txt:playing?(cur.rq?'تُتلى الرقية الشرعية بصوت '+RQN[Q.rr]:'يُتلى '+sname(cur.s)+' بصوت '+RN[cur.r]):!Q.on?'التلاوة مطفأة':!ok?'متوقفة مؤقتاً لوقت الصلاة':cur&&cur.dead?'تعذّر التشغيل، تأكد من الإنترنت أو نزّل السورة':'جارٍ التحميل…'}))}catch(e){}}}
@@ -591,10 +595,11 @@ $('alTest2').addEventListener('click',()=>{read();alFire('iqama','المغرب',
 if(!API){$('alNote').textContent='يُسمع التنبيه والصفحة مفتوحة فقط. ولتنبيهك والجوال مقفل، اضغط زر إضافة التنبيهات إلى تقويم الآيفون، ثم «اشتراك»، وأوقف خيار «إزالة التنبيهات» ثم «إضافة». يتجدد التقويم وحده كل شهر، وهو خاص بالمدينة المكتوبة على الزر ولا يتغير بالسفر.'}
 /* ===== التعليمات ===== */
 const HELP_PC=`<h3>الوصول إلى البرنامج</h3><ul><li>أيقونة الهلال بجانب ساعة ويندوز. إن لم تظهر فاضغط السهم «^».</li><li>الضغط عليها يُظهر الشاشة فوق النوافذ، والزر الأيمن يفتح القائمة وفيها الإعدادات.</li></ul>
-<h3>طريقة العرض</h3><ul><li>خلفية لسطح المكتب: اضغط مفتاح ويندوز مع حرف D لترى الشاشة.</li><li>لإظهارها فوق النوافذ: اضغط أيقونة الهلال أو اختصار سطح المكتب. ولإخفائها: مفتاح Esc أو زر «إخفاء الشاشة».</li><li>نافذة دائمة للتلفزيون: من قائمة الهلال، مع بقاء الشريط السفلي.</li></ul>
+<h3>الاختصار السريع</h3><ul><li>من سطح المكتب: التثبيت يضع اختصاراً باسم «شاشة المسجد». إن لم تجده، فالزر الأيمن على الهلال ثم «إنشاء اختصار على سطح المكتب».</li><li>من الشريط السفلي: افتح الشاشة، ثم الزر الأيمن على أيقونتها في الشريط، ثم «تثبيت في شريط المهام».</li><li>من لوحة المفاتيح: الزر الأيمن على الاختصار، ثم «خصائص»، ثم اضغط داخل خانة «مفتاح الاختصار» واضغط حرفاً، ثم «موافق».</li></ul>
+<h3>طريقة العرض</h3><ul><li>خلفية لسطح المكتب: اضغط مفتاح ويندوز مع حرف D لترى الشاشة.</li><li>لفتحها نافذة مستقلة: اختصار سطح المكتب أو أيقونة الهلال. وعند إغلاقها بعلامة ✕ أو مفتاح Esc تعود إلى الخلفية.</li><li>نافذة دائمة للتلفزيون: من قائمة الهلال، مع بقاء الشريط السفلي.</li></ul>
 <h3>الموقع</h3><ul><li>تتغير المواقيت وحدها حسب مكان اللابتوب، إن كانت خدمة الموقع مفعّلة في ويندوز. ويمكنك اختيار مدينة من الإعدادات.</li></ul>
 <h3>التنبيهات</h3><ul><li>نافذة صغيرة فوق كل النوافذ عند الأذان، وقبل الإقامة بخمس دقائق.</li><li>صوت الأذان جزئي أو كامل أو بدون صوت.</li><li>«اختيار ملف الأذان» لصوت المؤذن الذي تحبه.</li></ul>
-<h3>التلاوة</h3><ul><li>فعّلها من قسم «الاستماع للقرآن»، واختر القارئ والسورة.</li><li>تتوقف قبل الأذان وتعود بعد الصلاة.</li></ul>
+<h3>التلاوة</h3><ul><li>فعّلها من قسم «الاستماع للقرآن»، واختر القارئ والسورة.</li><li>تتوقف قبل الأذان وتعود بعد الصلاة.</li><li>إذا انتهت السورة توقفت التلاوة. وتختار من الإعدادات المتابعة إلى السورة التالية أو الإعادة.</li></ul>
 <div class="warn">تنبيه: لا يعمل التنبيه والجهاز في وضع السكون.</div>`;
 const HELP_IOS=`<h3>التثبيت أول مرة</h3><ul><li>افتح الرابط من سفاري، ثم النقاط الثلاث «···»، ثم «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية».</li></ul>
 <h3>الاستخدام</h3><ul><li>الإعدادات من زر «الإعدادات» أسفل الشاشة.</li><li>للتلاوة: فعّلها، ثم المس زر «اضغط لتشغيل التلاوة».</li><li>تتغير المواقيت حسب موقعك إذا سمحت للتطبيق بمعرفته. ويمكنك اختيار مدينة من الإعدادات.</li><li>لتبقى الشاشة مضاءة: القفل التلقائي على «أبداً».</li></ul>
